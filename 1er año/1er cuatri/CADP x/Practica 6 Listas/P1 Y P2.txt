@@ -1,0 +1,146 @@
+ // 1.Dado el siguiente programa:
+ program JugamosConListas;
+ type
+ lista = ^nodo;
+ nodo = record
+	 num : integer;
+	 sig : lista;
+ end;
+
+ procedure agregarAdelante(var L: lista; v: integer);
+ var
+ aux : lista;
+ begin
+ new(aux);
+ aux^.num := v;
+ aux^.sig := L;
+ L := aux;
+ end;
+
+ //PROGRAMA PRINCIPAL
+ var
+ pri : lista; //ES LA VARIABLE DE TIPO PUNTERO
+ valor : integer;
+ begin
+ pri := nil;
+ writeln(‘Ingrese un numero’);
+ read(valor);
+ while (valor <> 0) then begin
+	 agregarAdelante(pri, valor);
+	 writeln(‘Ingrese un numero’);
+	 read(valor);
+ end;
+ . . . { imprimir lista }
+ end.
+
+
+ a. Indicar qué hace el programa.
+ b. Indicar cómo queda conformada la lista si se lee la siguiente secuencia de números: 10 21 13 48 0.
+ c. Implementar un módulo que imprima los números enteros guardados en la lista generada.
+
+ procedure imprimirLista(L:lista);
+ begin
+
+ 	while (L <> NIL) do begin
+
+ 		writeln(L^.num);
+
+ 		L:=L^.sig;
+
+ 	end;
+
+ end;
+
+
+ d. Implementar un módulo que reciba la lista y un valor, e incremente con ese valor cada dato de la lista.
+
+ procedure incrementarLista(var L:lista; x:integer);
+ begin
+
+ 	while (L <> NIL) do begin
+
+ 		L^.num:=L^.num + x;
+
+ 		L:=L^.sig;   //para incrementar los nodos ya leidos hay que recorrer la lista y para eso usamos esto, para que
+                   //lea el siguiente nodo y pregunte en el while con el nodo nuevo
+ 	end;
+ end;
+ 
+//-----------------------------------------------------    2   ------------------------------------------------------------------//
+ 
+
+//  2.Dado el siguiente código que lee información de personas hasta que se ingresa la persona con dni 0 y luego
+//  imprime dicha información en el orden inverso al que fue leída,identificar los 9 errores.
+
+ program ejercicio2;
+ type
+ lista = ^nodo;  //
+ 
+ persona = record
+	 dni: integer;
+	 nombre: string;
+	 apellido: string;
+ end;
+
+ nodo = record
+	 dato: persona;
+	 sig: lista;
+ end;
+
+ procedure leerPersona(var p: persona);  //sub procedure que se implementa en generar lista
+ begin                                    //carga el procedure persona
+ read(p.dni); 
+ if (p.dni <> 0)then begin
+	 read(p.nombre);
+	 read(p.apellido);
+ end;
+
+  end;
+
+
+ {Agrega un nodo a la lista}
+ procedure agregarAdelante(var L : lista; p : persona);  //este seria el procedure CARGAR, que guarda el nodo en aux
+ var                                                     //y luego lo asigna a L (lo carga en la lista)
+ aux: lista;   //aux de tipo puntero                          
+ begin
+ new(aux);   // hay que hacerle lugar a aux porque es un puntero aparte
+ aux^.dato:= p;    // guarda el procedure persona en aux
+ aux^.sig:= L;    // asigna la direccion de donde empieza la lista
+ l:= aux;       // le pasa a la lista el nodo que guardo en aux
+ end;
+
+
+  {Carga la lista hasta que llega el dni 0}
+ procedure generarLista(var l:lista); //CREA LA LISTA HASTA QUE VENGA UNA PERSONA QUE TENGA EL DNI = 0. AGREGANDO ADELANTE CADA NODO.
+ var                      //en este procedure lee el procedure persona y, llamando al procedure agregar adelante
+ p:persona;                // carga la lista PERO no sin antes preguntar la condicion con un while
+ begin
+ leerPersona(p);
+ while (p.dni <> 0) do begin
+ 	agregarAdelante(l,p);   
+ 	leerPersona(p);   //lee devuelta el procedure para cargar otro dni y preguntar en el while
+
+ end;
+ end;
+
+
+
+
+ procedure imprimirInformacion(l:lista);   //solo lee la lista por valor
+ begin
+ while (l <> nil) do begin   //desde L a nill (o sea recorre la lista)
+	 writeln('DNI: ', l^.dato.dni, 'Nombre:',l^.dato.nombre, 'Apellido:', l^.dato.apellido);  //donde apunta L (nodo) y dentro del nodo, el nombre (dato) porque es de tipo record y recien ahi el nombre del campo del record
+	 l:= l^.sig;  //avanza a la siguiente direccion porque va recorriendo la lista
+ end;
+ end;
+
+
+
+ {Programa principal}
+ var
+ l:lista;
+ begin
+ l:=nil;
+ generarLista(l);
+ imprimirInformacion(l);
+ end

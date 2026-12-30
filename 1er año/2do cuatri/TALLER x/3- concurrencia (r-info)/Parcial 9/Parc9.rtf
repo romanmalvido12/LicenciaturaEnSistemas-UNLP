@@ -1,0 +1,140 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 programa Parc9\
+procesos\
+\
+  proceso guardoquien (E id: numero; ES fmax: numero; ES gan: numero)\
+  variables\
+    temporal: numero\
+  comenzar\
+    si (id = 1)\
+      RecibirMensaje(temporal,r1)\
+      si (temporal > fmax)\
+        gan:= 1\
+        fmax:= temporal\
+    sino\
+      si (id = 2)\
+        RecibirMensaje(temporal,r2)\
+        si (temporal > fmax)\
+          gan:= 2\
+          fmax:= temporal\
+      sino\
+        RecibirMensaje(temporal,r3)\
+        si (temporal > fmax)\
+          gan:= 3\
+          fmax:= temporal\
+  fin\
+\
+  proceso tramo (E x: numero; ES f: numero)\
+  comenzar\
+    repetir x\
+      mientras (HayFlorEnLaEsquina)\
+        tomarFlor\
+        f:= f + 1\
+      mover\
+    derecha\
+  fin\
+\
+  proceso envioTamanios \
+  variables\
+    x: numero\
+  comenzar\
+    repetir 3\
+      Random(x,1,6)\
+      EnviarMensaje(x,r1)\
+    repetir 3\
+      Random(x,1,6) \
+      EnviarMensaje(x,r2)\
+    repetir 3 \
+      Random(x,1,6) \
+      EnviarMensaje(x,r3)\
+  fin\
+\
+  proceso envioID\
+  comenzar\
+    EnviarMensaje(1,r1)\
+    EnviarMensaje(2,r2)\
+    EnviarMensaje(3,r3)\
+  fin\
+  \
+areas\
+  ciudad: AreaC (1,1,100,100)\
+robots\
+\
+  robot robot1\
+  variables\
+    f,ft,id,x,c,a,as,cs: numero\
+  comenzar\
+    ft:= 0\
+    RecibirMensaje(id,rJ)\
+    repetir 3                       \{3 cuadrados\}\
+      RecibirMensaje(x,rJ)          \{recibo el tamano del cuadrado\}\
+      f:= 0\
+      repetir 4                     \{hago los 4 tramos (lados del cuadrado)\}\
+        tramo(x,f)                  \{f cuenta las flores de cada cuadrado para poder depositarlas, las sumo en ftotales y recien ahi reinicio\}\
+      ft:= ft + f\
+      a:= PosAv            \{ubicacion donde termine el cuadrado\}\
+      c:= PosCa\
+      repetir f\
+        BloquearEsquina(50,50)\
+        Pos(50,50)\
+        depositarFlor\
+        Pos(a,c)\
+        LiberarEsquina(50,50)\
+      EnviarMensaje(f,rJ)          \{aviso al jefe q termine 1 cuadrado\}\
+      cs:= PosCa + x + 1         \{me posiciono para empezar el otro cuadrado\}\
+      as:= PosAv\
+      Pos(as,cs)\
+    EnviarMensaje(V,rJ)  \
+    EnviarMensaje(id,rJ)\
+    EnviarMensaje(ft,rJ)\
+  fin\
+\
+  robot robotJ\
+  variables\
+    lado,id,fmax,gan,v,a,c: numero\
+    b: boolean\
+  comenzar\
+    a:= PosAv\
+    c:= PosCa\
+    envioID\
+    envioTamanios\
+    repetir 9                       \{de 9 cuadrados recibo cuantas flores juntar\}\
+      RecibirMensaje(v,*)\
+      BloquearEsquina(50,50)\
+      Pos(50,50)\
+      repetir v\
+        tomarFlor\
+      Pos(a,c)\
+      LiberarEsquina(50,50)\
+    fmax:= -1\
+    gan:= -1\
+    RecibirMensaje(b,r1)\
+    RecibirMensaje(b,r2)\
+    RecibirMensaje(b,r3)\
+    repetir 3                      \{calculo quien gano\}\
+      RecibirMensaje(id,*)\
+      guardoquien(id,fmax,gan) \
+    Informar(gan)\
+  fin \
+  \
+variables\
+  r1: robot1\
+  r2: robot1\
+  r3: robot1\
+  rJ: robotJ\
+comenzar\
+  AsignarArea(r1, ciudad)\
+  AsignarArea(r2, ciudad)\
+  AsignarArea(r3, ciudad)\
+  AsignarArea(rJ, ciudad)\
+  Iniciar(r1, 1,1)\
+  Iniciar(r2, 10,1)\
+  Iniciar(r3, 20,1)\
+  Iniciar(rJ, 100,100)\
+fin}

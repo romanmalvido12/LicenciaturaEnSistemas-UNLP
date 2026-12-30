@@ -1,0 +1,155 @@
+programa examenRECU
+procesos
+
+  proceso reciboF (ES t1: numero; ES t2: numero; ES t3: numero;)
+  variables
+    ID: numero
+  comenzar
+    repetir 3
+      RecibirMensaje(ID,*)
+      si (ID = 1)
+        RecibirMensaje(t1,r1)
+      si (ID = 2)
+        RecibirMensaje(t2,r2)
+      si (ID = 3)
+        RecibirMensaje(t3,r3)
+  fin
+
+  proceso mandoCeros
+  variables
+    ID: numero
+  comenzar
+    repetir 3
+      RecibirMensaje(ID,*)
+      si (ID = 1)
+        EnviarMensaje(0,r1)
+      si (ID = 2)
+        EnviarMensaje(0,r2)
+      si (ID = 3)
+        EnviarMensaje(0,r3)
+    EnviarMensaje(0,r1)
+    EnviarMensaje(0,r2)
+    EnviarMensaje(0,r3)
+  fin
+
+  proceso reciboQuienYaviso (E av: numero)
+  variables
+    ID: numero
+  comenzar
+    RecibirMensaje(ID,*)
+    si (ID = 1)
+      EnviarMensaje(av,r1)
+    si (ID = 2)
+      EnviarMensaje(av,r2)
+    si (ID = 3)
+      EnviarMensaje(av,r3)
+  fin
+  
+  proceso recorrido (E av: numero; ES f: numero)
+  variables
+    avA,caA: numero
+  comenzar
+    Pos(av,5)
+    repetir 10
+      si (~HayFlorEnLaEsquina)
+        avA:= PosAv
+        caA:= PosCa
+        BloquearEsquina(16,16)
+        Pos(16,16)
+        tomarFlor
+        Pos(avA,caA)
+        LiberarEsquina(16,16)
+        depositarFlor
+        f:= f + 1
+      mover
+    si (~HayFlorEnLaEsquina)
+      avA:= PosAv
+      caA:= PosCa
+      BloquearEsquina(16,16)
+      Pos(16,16)
+      tomarFlor
+      Pos(avA,caA)
+      LiberarEsquina(16,16)
+      depositarFlor
+      f:= f + 1
+  fin
+
+  proceso enviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+  fin
+  
+areas
+  cuadrante: AreaPC (5,5,15,15)
+  fuente: AreaPC (16,16,16,16)
+  aRJ: AreaP (1,12,1,12)
+  aR1: AreaP (2,12,2,12)
+  aR2: AreaP (3,12,3,12)
+  aR3: AreaP (4,12,4,12)
+robots
+
+  robot robot1
+  variables
+    ID,f,av,aa,cc: numero
+    b: boolean
+  comenzar
+    f:= 0
+    aa:= PosAv
+    cc:= PosCa
+    RecibirMensaje(ID,rJ){recibo id inicial}
+    EnviarMensaje(ID,rJ) {aviso que estoy listo}
+    RecibirMensaje(av,rJ) {recibo donde trabajar}
+    mientras (av <> 0)
+      recorrido(av,f)
+      Pos(aa,cc)
+      EnviarMensaje(ID,rJ) {si sigo trabajando recibo av entre 5 y 15 sino un 0 para cortar}
+      RecibirMensaje(av,rJ)
+    RecibirMensaje(av, rJ)
+    EnviarMensaje(ID,rJ) {mando quien soy y cuantas f junté}
+    EnviarMensaje(f,rJ) 
+    Informar(f)
+  fin
+  
+  robot robotJ
+  variables
+    av,quien,total,t1,t2,t3: numero
+  comenzar
+    total:= 0
+    t1:= 0
+    t2:= 0
+    t3:= 0
+    enviarID
+    av:= 5
+    repetir 11
+      reciboQuienYaviso(av)
+      av:= av + 1
+    mandoCeros
+    reciboF(t1,t2,t3)
+    total:= t1 + t2 + t3
+    Informar(total)
+  fin
+  
+  
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, cuadrante)
+  AsignarArea(r2, cuadrante)
+  AsignarArea(r3, cuadrante)
+  AsignarArea(r1, fuente)
+  AsignarArea(r2, fuente)
+  AsignarArea(r3, fuente)
+  AsignarArea(rJ, aRJ)
+  AsignarArea(r1, aR1)
+  AsignarArea(r2, aR2)
+  AsignarArea(r3, aR3)
+  Iniciar(r1, 2,12)
+  Iniciar(r2, 3,12)
+  Iniciar(r3, 4,12)
+  Iniciar(rJ, 1,12)
+fin

@@ -1,0 +1,29 @@
+//5. Realizar un programa que lea números enteros desde teclado. La lectura debe finalizar cuando se
+//ingrese el número 100, el cual debe procesarse. Informar en pantalla:
+//◦ El número máximo leído.
+//◦ El número mínimo leído.
+//◦ La suma total de los números leídos.
+
+program pr12pu5;
+var
+nro, max, min, suma: integer;
+begin
+max:= -15000;
+min:= 30000;
+suma:= 0;
+repeat
+	write('Ingrese el numero: ');
+	readln(nro);
+	if (nro > max) then begin
+		max:= nro
+		end;
+	if (nro < min) then begin
+		min:= nro;
+		end;
+	suma:= suma + nro;
+until
+nro = 100;
+writeln('El numero minimo leido fue: ',min);
+writeln('El numero maximo leido fue: ',max);
+writeln('La suma total de todos los numeros es de: ',suma);
+end.

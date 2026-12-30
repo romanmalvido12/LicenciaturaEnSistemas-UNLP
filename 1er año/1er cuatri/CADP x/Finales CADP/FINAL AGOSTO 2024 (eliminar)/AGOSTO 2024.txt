@@ -1,0 +1,57 @@
+{Una facultad dispone de los DNI de aquellos estudiantes que no cumplen con los requisitos de regularidad 
+(a lo sumo 1000), los cuales no pueden seguir siendo estudiantes de la Facultad. Además, dispone de una estructura en la cual almacena 
+todos los estudiantes; de cada estudiante se conoce DNI, apellido y legajo. Esta estructura se encuentra ordenada por DNI. 
+Se pide realizar un programa que elimine (eficientemente en tiempo de ejecución) de la estructura que posee todos los estudiantes aquellos
+estudiantes que han perdido la regularidad.}
+
+
+program final2;
+type
+
+noregular = array[1..1000] of integer;   // se dispone
+
+lista = ^nodo;                           // se dispone ordenada por DNI
+nodo = record
+	dni: integer;
+	apellido: string;
+	legajo: integer;
+end;
+
+procedure cargarLista (L : lista)        // se dispone ordenada por DNI
+procedure cargarVector (var vec : noregular)   // se dispone
+
+procedure eliminar (DL : integer; vec : noregular; var L : lista);
+var
+i: integer;
+begin
+	for i:= 1 to DL begin
+		eliminar2(v[i],L);
+	end;
+end;
+
+procedure eliminar2 (dni : integer ; var l : lista);
+var
+ant, act: lista;
+begin
+act: L;
+	while (act <> nil) and (l^.dato.dni <> dni) do begin
+		ant: act;
+		act: act^.sig;
+	end;
+	if (act <> nil) then         // encontro el dato y no se acabo la lista 
+		if (actual = l) then     // si es el nodo a eliminar es el primero
+			l:= l^.sig;
+		else                     // lo encontro pero no es el primero
+			ant^.sig:= act^.sig;   //une el anterior con el siguiente
+dispose (act);
+end;
+
+var
+v: noregular;
+l: lista;
+dL: integer;
+begin
+cargarLista(l);                          // se dispone
+cargarVector(v,dL);
+eliminar(DL,v,l);
+end;

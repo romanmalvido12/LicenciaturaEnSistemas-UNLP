@@ -1,0 +1,79 @@
+programa punto1C
+procesos
+  proceso recorrer(ES contador: numero)
+  comenzar
+    agarrarF(contador)
+    repetir 9
+      agarrarF(contador)
+      mover
+  fin
+  proceso agarrarF(ES contador: numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      contador:= contador + 1
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    contador: numero
+  comenzar
+    contador:= 0
+    recorrer(contador)
+    EnviarMensaje(contador,r7)
+  fin
+  robot rFiscalizador
+  variables
+    f1: numero
+    f2: numero
+    f3: numero
+    f4: numero
+    f5: numero
+    f6: numero
+    aux: numero
+  comenzar
+    RecibirMensaje(f1,r1)
+    RecibirMensaje(f2,r2)
+    RecibirMensaje(f3,r3)
+    RecibirMensaje(f4,r4)
+    RecibirMensaje(f5,r5)
+    RecibirMensaje(f6,r6)
+    aux:= f1
+    si (f2 > aux)
+      aux:= f2
+    si (f3 > aux)
+      aux:= f3
+    si (f4 > aux)
+      aux:= f4
+    si (f5 > aux)
+      aux:= f5
+    si (f6 > aux)
+      aux:= f6
+    Informar (aux)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  r4: robot1
+  r5: robot1
+  r6: robot1
+  r7: rFiscalizador
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(r4, ciudad)
+  AsignarArea(r5, ciudad)
+  AsignarArea(r6, ciudad)
+  AsignarArea(r7, ciudad)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 2,11)
+  Iniciar(r3, 3,21)  
+  Iniciar(r4, 4,31)
+  Iniciar(r5, 5,41)
+  Iniciar(r6, 6,51)
+  Iniciar(r7, 2,1)
+fin

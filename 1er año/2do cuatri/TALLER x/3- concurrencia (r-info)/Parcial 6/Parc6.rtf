@@ -1,0 +1,134 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 programa Parc5\
+\
+procesos\
+\
+  proceso escalonFlores (ES totalf: numero)\
+  comenzar\
+    repetir 4\
+      mientras (HayFlorEnLaEsquina)\
+        tomarFlor\
+        totalf:= totalf + 1\
+      mover\
+    derecha\
+    repetir 3\
+      mientras (HayFlorEnLaEsquina) \
+        tomarFlor \
+        totalf:= totalf + 1 \
+      mover\
+    repetir 3\
+      derecha \
+  fin \
+  \
+  proceso escalonPapeles (ES totalp: numero)\
+  comenzar \
+    repetir 4 \
+      mientras (HayPapelEnLaEsquina) \
+        tomarPapel\
+        totalp:= totalp + 1 \
+      mover \
+    derecha \
+    repetir 3 \
+      mientras (HayPapelEnLaEsquina) \
+        tomarPapel\
+        totalp:= totalp + 1  \
+      mover \
+    repetir 3 \
+      derecha  \
+  fin  \
+  \
+areas\
+  ciudad: AreaC (1,1,100,100)\
+robots\
+\
+  robot robot1\
+  variables\
+    a,c,tarea,totalf,totalp: numero\
+  comenzar\
+    totalf:= 0\
+    totalp:= 0\
+    repetir 3\
+      RecibirMensaje(tarea,rJ)\
+      si (tarea = 1)\
+        escalonFlores(totalf)\
+      sino\
+        escalonPapeles(totalp)\
+    si (tarea = 1)\
+      mientras (HayFlorEnLaEsquina)\
+        tomarFlor\
+        totalf:= totalf + 1\
+    sino\
+      mientras (HayPapelEnLaEsquina) \
+        tomarPapel\
+        totalp:= totalp + 1 \
+    a:= PosAv\
+    c:= PosCa\
+    repetir totalf\
+      BloquearEsquina(99,99)\
+      Pos(99,99)\
+      depositarFlor\
+      Pos(a,c)\
+      LiberarEsquina(99,99)\
+    repetir totalp\
+      BloquearEsquina(98,98)\
+      Pos(98,98)\
+      depositarPapel\
+      Pos(a,c)\
+      LiberarEsquina(98,98)\
+    EnviarMensaje(V,rJ)\
+  fin\
+  \
+  robot robotJ\
+  variables\
+    tarea,f,p: numero\
+    b: boolean\
+  comenzar\
+    f:= 0\
+    p:= 0\
+    repetir 3\
+      Random(tarea,1,2)\
+      EnviarMensaje(tarea,r1)\
+      Random(tarea,1,2)\
+      EnviarMensaje(tarea,r2)\
+      Random(tarea,1,2)\
+      EnviarMensaje(tarea,r3) \
+    repetir 3\
+      RecibirMensaje(b,*)  \{terminaron\}\
+    Pos(99,99)\
+    mientras (HayFlorEnLaEsquina)\
+      tomarFlor\
+      f:= f + 1\
+    Pos(98,98)\
+    mientras (HayPapelEnLaEsquina)\
+      tomarPapel\
+      p:= p + 1  \
+    si (p > f)\
+      repetir p\
+        depositarPapel\
+    sino\
+      Pos(99,99)\
+      repetir f\
+        depositarFlor\
+  fin \
+  \
+variables\
+  r1: robot1\
+  r2: robot1\
+  r3: robot1\
+  rJ: robotJ\
+comenzar\
+  AsignarArea(r1, ciudad)\
+  AsignarArea(r2, ciudad)\
+  AsignarArea(r3, ciudad)\
+  AsignarArea(rJ, ciudad)\
+  Iniciar(r1, 2,1)\
+  Iniciar(r2, 32,1)\
+  Iniciar(r3, 62,1)\
+  Iniciar(rJ, 1,1)\
+fin}

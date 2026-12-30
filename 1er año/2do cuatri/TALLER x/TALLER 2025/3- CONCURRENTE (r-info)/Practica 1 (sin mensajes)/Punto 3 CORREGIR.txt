@@ -1,0 +1,74 @@
+programa ejemplo
+procesos
+  proceso hacerEscalera(E numAv: numero; E numC: numero; ES escalones: numero)
+  variables
+    x: numero
+    f: numero
+    p: numero 
+  comenzar
+    Pos(numAv,numC)
+    x:= 1
+    repetir 4 
+      f:= 0
+      p:= 0
+      repetir x
+        mientras (HayFlorEnLaEsquina)
+          tomarFlor
+          f:= f + 1
+        mientras (HayPapelEnLaEsquina)
+          tomarPapel
+          p:= p + 1
+        mientras (HayFlorEnLaBolsa)
+          depositarFlor
+        mientras (HayPapelEnLaBolsa)
+          depositarPapel
+        mover
+      derecha
+      repetir x
+        mientras (HayFlorEnLaEsquina)
+          tomarFlor
+          f:= f + 1
+        mientras (HayPapelEnLaEsquina)
+          tomarPapel
+          p:= p + 1 
+        mientras (HayFlorEnLaBolsa)
+          depositarFlor
+        mientras (HayPapelEnLaBolsa)
+          depositarPapel
+        mover
+      si (p > f + 1)
+        escalones:= escalones + 1
+      x:= x + 1
+      repetir 3
+        derecha
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    pA: numero
+    pC: numero
+    escalones: numero
+  comenzar
+    escalones:= 0
+    pA:= PosAv
+    pC:= PosCa
+    hacerEscalera(pA,pC,escalones)
+    Informar(escalones)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  Iniciar(r1, 12,14)
+  Iniciar(r2, 17,10)
+  Iniciar(r3, 22,6)
+fin
+
+
+{Realice un programa en el que 3 robots realicen escaleras de 4 escalones. El tamaño de cada escalón se incrementa en un 1 respecto al escalón anterior. El primer escalón será de 1x1, el segundo de 2x2, y así sucesivamente. Al finalizar el recorrido, cada robot debe informar la cantidad de escalones en los que la cantidad de papeles superó en 1 a la cantidad de flores. Las esquinas deben quedar sin modificar.}

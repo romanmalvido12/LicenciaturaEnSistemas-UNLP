@@ -1,0 +1,105 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 programa Parc5\
+\
+procesos\
+\
+  proceso quiengano (E e1: boolean;E e2: boolean;E e3: boolean;ES g: numero)\
+  comenzar\
+    si (e1)\
+      g:= 1\
+    sino\
+      si (e2)\
+        g:= 2\
+      sino\
+        g:= 3\
+  fin\
+  \
+  proceso envioID\
+  comenzar\
+    EnviarMensaje(1,r1)\
+    EnviarMensaje(2,r2)\
+    EnviarMensaje(3,r3)\
+  fin\
+  \
+areas\
+  ciudad: AreaC (1,1,100,100)\
+robots\
+\
+  robot robot1  \{r buscador\}\
+  variables\
+    id,a1,c1,a,c: numero\
+    encontre,sigue: boolean\
+  comenzar\
+    encontre:= F\
+    sigue:= V\
+    RecibirMensaje(id,rE)\
+    a:= PosAv \
+    c:= PosCa\
+    mientras (sigue)\
+      Random(a1,10,13)\
+      Random(c1,10,13)\
+      BloquearEsquina(a1,c1)\
+      Pos(a1,c1)\
+      si (HayFlorEnLaEsquina)\
+        tomarFlor \
+        encontre:= V\
+      Pos(a,c)\
+      LiberarEsquina(a1,c1)\
+      EnviarMensaje(encontre,rE)\
+      RecibirMensaje(sigue,rE)\
+  fin\
+\
+  robot robotE  \{r escondedor\}\
+  variables\
+    a,c,a1,c1,g: numero\
+    encontre,e1,e2,e3: boolean\
+  comenzar\
+    a:= PosAv\
+    c:= PosCa\
+    Random(a1,10,13)\
+    Random(c1,10,13)\
+    BloquearEsquina(a1,c1)\
+    Pos(a1,c1)\
+    depositarFlor\
+    Pos(a,c)\
+    LiberarEsquina(a1,c1)\
+    envioID\
+    encontre:= F\
+    mientras (~encontre)\
+      RecibirMensaje(e1,r1)\
+      RecibirMensaje(e2,r2)\
+      RecibirMensaje(e3,r3)\
+      si (e1) | (e2) | (e3)\
+        EnviarMensaje(F,r1)\
+        EnviarMensaje(F,r2)\
+        EnviarMensaje(F,r3)\
+        encontre:= V\
+        quiengano(e1,e2,e3,g)\
+      sino\
+        EnviarMensaje(V,r1)\
+        EnviarMensaje(V,r2)\
+        EnviarMensaje(V,r3)\
+    Informar(g)\
+  fin \
+  \
+variables\
+  r1: robot1\
+  r2: robot1\
+  r3: robot1\
+  rE: robotE\
+comenzar\
+  AsignarArea(r1, ciudad)\
+  AsignarArea(r2, ciudad)\
+  AsignarArea(r3, ciudad)\
+  AsignarArea(rE, ciudad)\
+  Iniciar(r1, 1,1)\
+  Iniciar(r2, 2,2)\
+  Iniciar(r3, 3,3)\
+  Iniciar(rE, 4,4)\
+fin}

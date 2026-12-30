@@ -1,0 +1,53 @@
+{Realizar un programa modularizado que lea datos de 100 productos de una tienda de ropa. Para cada
+producto debe leer el precio, código y tipo (pantalón, remera, camisa, medias, campera, etc.). Informar:
+● Código de los dos productos más baratos.
+● Código del producto de tipo “pantalón” más caro.
+● Precio promedio.}
+
+program ej6;
+procedure leer(var  codmin1, codmin2, codpantmax: integer ; var pprom, pmin1, pmin2, ppantmax: real);
+var
+precio: real;
+codigo: integer;
+tipo: string;
+begin
+readln (precio);
+readln (codigo);
+readln (tipo);
+	if (precio < pmin1)then begin                        //minimo menor
+		pmin2:= pmin1;
+		pmin1:= precio;
+		codmin2:= codmin1;
+		codmin1:= codigo;
+		end;
+	if (precio < pmin2) then begin                       //segundo minimo
+		pmin2:= precio;
+		codmin2:= codigo;
+	end;
+	pprom:= pprom + precio;                              //suma de precios en pprom
+end;
+	if (tipo = 'pantalon') or (tipo = 'Pantalon') then begin
+		if (precio > ppantmax) then
+		ppantmax:= precio;
+		codpantmax:= codigo;
+end;
+///////////////////  PP  ///////////////////
+
+var
+codmin1, codmin2, ppantmax, codpantmax, i: integer;
+pprom, pmin1, pmin2: real;
+begin
+codmin1:= 0;
+codmin2:= 0;
+ppantmax:= -1;
+codpantmax:= 0;
+pprom:= 0;
+pmin1:= 9999;
+pmin2:= 9999;
+	for i:= 1 to 100 do begin
+		leer (codmin1, codmin2, codpantmax, pmin1, pmin2, ppantmax);
+		end;
+writeln('Codigo de los 2 productos mas baratos es: ', codmin1, codmin2);
+writeln('Codigo de pantalon mas caro es: ', codpantmax);
+writeln('Precio promedio es: ', pprom / 100:2:2);
+end

@@ -1,0 +1,132 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 programa ejemploVideo\
+procesos\
+ \
+  proceso actualizar (E x: numero; E t: numero; ES fMax: numero; ES idMax: numero)\
+  comenzar\
+    si (fMax < t)\
+      fMax:= t\
+      idMax:= x\
+  fin \
+ \
+ \
+  proceso reciboYactualizo (ES fMax: numero; ES idMax: numero)\
+  variables\
+    x,t: numero\
+  comenzar\
+    RecibirMensaje(x,*)\
+    si (x = 1)\
+      RecibirMensaje(t,r1)\
+    sino\
+      si (x = 2)\
+        RecibirMensaje(t,r2)\
+      sino\
+        si (x = 3)\
+          RecibirMensaje(t,r3)\
+        sino\
+          RecibirMensaje(t,r4)\
+    actualizar(x,t,fMax,idMax)\
+  fin\
+  \
+  proceso quiensoy\
+  comenzar\
+    EnviarMensaje(1,r1)\
+    EnviarMensaje(2,r2)\
+    EnviarMensaje(3,r3)\
+    EnviarMensaje(4,r4)\
+  fin\
+  \
+  proceso aviso (E av: numero; E ca: numero)\
+  comenzar\
+    EnviarMensaje(av,r1)\
+    EnviarMensaje(ca,r1) \
+    EnviarMensaje(av,r2)\
+    EnviarMensaje(ca,r2) \
+    EnviarMensaje(av,r3)\
+    EnviarMensaje(ca,r3) \
+    EnviarMensaje(av,r4)\
+    EnviarMensaje(ca,r4) \
+  fin \
+ \
+  \
+areas \
+  AreaTrabajadores: AreaPC (2,2,10,10) \
+  AreaJefe: AreaP (1,1,1,1) \
+  A1: AreaP (2,1,2,1)  \
+  A2: AreaP (3,1,3,1) \
+  A3: AreaP (4,1,4,1) \
+  A4: AreaP (5,1,5,1) \
+robots \
+\
+  robot robot1\
+  variables \
+    final: boolean \
+    miAv,a,c,miCa,id,cant: numero\
+  comenzar \
+    RecibirMensaje(id,rJ) \
+    miAv:= PosAv \
+    miCa:= PosCa \
+    cant:= 0 \
+    RecibirMensaje(a,rJ) \
+    RecibirMensaje(c,rJ)\
+    final:= F \
+    mientras (~final)\
+      BloquearEsquina(a,c) \
+      Pos(a,c) \
+      si (HayFlorEnLaEsquina) \
+        tomarFlor\
+        cant:= cant + 1   \
+      sino  \
+        final:= V\
+      Pos(miAv,miCa) \
+      LiberarEsquina(a,c) \
+    EnviarMensaje(id,rJ)\
+    EnviarMensaje(cant,rJ)\
+  fin \
+  \
+  robot robotJ \
+  variables\
+    ave,call,r,x: numero\
+    nohaymas: boolean\
+    idMax, fMax: numero\
+  comenzar\
+    quiensoy\
+    Random(ave,2,10)\
+    Random(call,2,10)\
+    fMax:= -1\
+    idMax:= -1\
+    aviso(ave,call)\
+    repetir 4\
+      reciboYactualizo(fMax,idMax)\
+    Informar(idMax)\
+    Informar(fMax)\
+  fin\
+  \
+variables\
+  r1: robot1 \
+  r2: robot1  \
+  r3: robot1 \
+  r4: robot1  \
+  rJ: robotJ \
+comenzar\
+  AsignarArea(r1, AreaTrabajadores)\
+  AsignarArea(r2, AreaTrabajadores)\
+  AsignarArea(r3, AreaTrabajadores)\
+  AsignarArea(r4, AreaTrabajadores)\
+  AsignarArea(rJ, AreaJefe)\
+  AsignarArea(r1, A1)\
+  AsignarArea(r2, A2)\
+  AsignarArea(r3, A3) \
+  AsignarArea(r4, A4) \
+  Iniciar(r1, 2,1) \
+  Iniciar(r2, 3,1) \
+  Iniciar(r3, 4,1) \
+  Iniciar(r4, 5,1)\
+  Iniciar(rJ, 1,1)\
+fin}

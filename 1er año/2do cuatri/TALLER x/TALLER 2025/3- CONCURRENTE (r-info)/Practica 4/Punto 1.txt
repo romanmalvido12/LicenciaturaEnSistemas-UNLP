@@ -1,0 +1,123 @@
+programa punto1
+procesos
+  proceso envioTRUE (E ID: numero)
+  comenzar
+    si (ID = 1)
+      EnviarMensaje(V,r1)
+    si (ID = 2)
+      EnviarMensaje(V,r2)
+    si (ID = 3)
+      EnviarMensaje(V,r3)
+  fin
+  proceso recibirIDyF (E ID: numero; ES f: numero)
+  comenzar
+    RecibirMensaje(ID,*)
+    si (ID = 1)
+      RecibirMensaje(f,r1)
+    si (ID = 2)
+      RecibirMensaje(f,r2)
+    si (ID = 3)
+      RecibirMensaje(f,r3)
+  fin
+  proceso reciboAvYcalleDeID (E ID: numero; ES av: numero; ES ca: numero)
+  comenzar
+    si (ID = 1)
+      RecibirMensaje(av,r1)
+      RecibirMensaje(ca,r1)
+    si (ID = 2)
+      RecibirMensaje(av,r2)
+      RecibirMensaje(ca,r2)
+    si (ID = 3)
+      RecibirMensaje(av,r3)
+      RecibirMensaje(ca,r3)
+  fin
+
+  proceso juntarYrepartir (ES ok: boolean)
+  comenzar
+    mover
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+    Pos(PosAv,PosCa - 1)
+    mientras (HayFlorEnLaBolsa)
+      si (PosCa < 100)
+        depositarFlor
+        mover
+      sino
+        ok:= F
+  fin
+
+  proceso enviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+  fin
+
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    ID,f: numero
+    ok,termine,junte: boolean
+  comenzar
+    RecibirMensaje(junte,rJ)
+    ok:= V
+    RecibirMensaje(ID,rJ)
+    mientras (ok)
+      Random(f,1,4)
+      EnviarMensaje(ID,rJ)
+      EnviarMensaje(f,rJ)
+      EnviarMensaje(PosAv,rJ)
+      EnviarMensaje(PosCa + 1,rJ)
+      RecibirMensaje(termine,rJ)
+      juntarYrepartir(ok)
+      si (~ok)
+        EnviarMensaje(0,rJ)
+  fin
+  
+  robot robotJ
+  variables
+    ID,f,av,ca,robotsT: numero
+    ok: boolean
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor  
+    EnviarMensaje(V,r1)
+    EnviarMensaje(V,r2)
+    EnviarMensaje(V,r3)
+    ok:= V
+    enviarID
+    robotsT := 0  
+    mientras (ok)
+      recibirIDyF(ID,f)
+      si (f <> 0)
+        reciboAvYcalleDeID(ID,av,ca)
+        Pos(av,ca)
+        repetir f
+          depositarFlor
+        Pos(100,100)
+      sino
+        robotsT:= robotsT + 1
+        si (robotsT = 3)
+          ok:= F
+      si (ok)
+        envioTRUE(ID)
+  fin
+
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  rJ: robotJ
+  
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(rJ, ciudad)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 2,1)
+  Iniciar(r3, 3,1)
+  Iniciar(rJ, 100,100)
+fin

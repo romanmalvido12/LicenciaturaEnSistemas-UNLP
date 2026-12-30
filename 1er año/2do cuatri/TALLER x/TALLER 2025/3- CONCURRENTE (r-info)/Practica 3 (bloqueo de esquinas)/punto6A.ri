@@ -1,0 +1,178 @@
+programa punto6A
+procesos
+  proceso enviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+  fin
+  proceso recibirMSJ
+  variables
+    ID,x: numero
+  comenzar
+    RecibirMensaje(ID,*)
+    RecibirMensaje(x,*)
+    si (ID = 1)
+      EnviarMensaje(20,r1)
+      EnviarMensaje(21,r2)
+    sino
+      EnviarMensaje(20,r2)
+      EnviarMensaje(21,r1)
+  fin
+  proceso juntarF
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+  fin
+  proceso tramo (E r: numero)
+  comenzar
+    si (r = 1)
+      repetir 6
+        juntarFyMover
+      derecha
+    sino
+      repetir 10
+        juntarFyMover
+      derecha
+  fin
+
+  proceso tramoConflicto31 
+  variables
+    ca: numero
+  comenzar  
+    repetir 2
+      juntarFyMover
+    juntarF
+    BloquearEsquina(PosAv + 1, PosCa)
+    mover
+    juntarF
+    mover
+    LiberarEsquina(PosAv - 1, PosCa)
+    repetir 2
+      juntarFyMover
+    derecha
+  fin
+  
+  proceso tramoConflicto32
+  variables
+    ca: numero
+  comenzar  
+    repetir 2
+      juntarFyMover
+    juntarF
+    BloquearEsquina(PosAv, PosCa -1)
+    mover
+    juntarF
+    mover
+    LiberarEsquina(PosAv, PosCa + 1)
+    repetir 2
+      juntarFyMover
+    derecha
+  fin
+  
+  proceso tramoConflicto33 
+  variables
+    ca: numero
+  comenzar  
+    repetir 2
+      juntarFyMover
+    juntarF
+    BloquearEsquina(PosAv, PosCa + 1)
+    mover
+    juntarF
+    mover
+    LiberarEsquina(PosAv, PosCa - 1)
+    repetir 6
+      juntarFyMover
+    derecha
+  fin  
+  
+  proceso tramoConflicto7
+  variables
+    ca: numero
+  comenzar  
+    repetir 6
+      juntarFyMover
+    juntarF
+    BloquearEsquina(PosAv - 1, PosCa)
+    mover
+    juntarF
+    mover
+    LiberarEsquina(PosAv + 1, PosCa)
+    repetir 2
+      juntarFyMover
+    derecha
+  fin
+
+  proceso ultimo
+  comenzar
+    derecha
+    mientras ((HayFlorEnLaBolsa) & (PosAv < 99))
+      depositarFlor
+      mover
+  fin
+  proceso juntarFyMover
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+    mover
+  fin
+areas
+  cuadrante: AreaPC (2,2,15,15)
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    r,calle,ID: numero
+  comenzar
+    RecibirMensaje(ID,rJ)
+    r:= 1
+    calle:= -1
+    tramo(r)
+    tramoConflicto31
+    tramoConflicto32
+    tramo(r)
+    EnviarMensaje(1,rJ)
+    RecibirMensaje(calle,rJ)
+    Pos(1,calle)
+    ultimo
+  fin
+
+  robot robot2
+  variables
+    r,calle,ID: numero
+  comenzar
+    RecibirMensaje(ID,rJ)
+    r:= 2
+    calle:= -1
+    tramoConflicto33
+    tramo(r)
+    tramo(r)
+    tramoConflicto7
+    EnviarMensaje(2,rJ)
+    RecibirMensaje(calle,rJ)
+    Pos(1,calle)
+    ultimo
+  fin
+  
+  robot robotJefe
+  comenzar
+    enviarID
+    recibirMSJ
+  fin
+  
+variables
+  r1: robot1
+  r2: robot2
+  rJ: robotJefe
+  
+comenzar
+  AsignarArea(r1, cuadrante)
+  AsignarArea(r2, cuadrante)
+  AsignarArea(rJ, cuadrante)
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(rJ, ciudad)
+  Iniciar(r1, 2,2)
+  Iniciar(r2, 5,5)
+  Iniciar(rJ, 1,1)
+fin

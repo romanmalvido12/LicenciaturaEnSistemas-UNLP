@@ -1,0 +1,113 @@
+programa punto3
+procesos
+  proceso calcularMaximo (ES f1: numero; ES f2: numero; ES f3: numero; ES f4: numero; ES idmax: numero; ES fmax: numero)
+  comenzar
+    idmax:= 1
+    fmax:= f1
+    si (f2 > fmax)
+      fmax:= f2
+      idmax:= 2
+    si (f3 > fmax)
+      fmax:= f3
+      idmax:= 3
+    si (f4 > fmax)
+      fmax:= f4
+      idmax:= 4
+  fin
+  proceso reciboF (ES f1: numero; ES f2: numero; ES f3: numero; ES f4: numero)
+  variables
+    ID: numero
+  comenzar
+    repetir 4
+      RecibirMensaje(ID,*)
+      si (ID = 1)
+        RecibirMensaje(f1,r1)
+      si (ID = 2)
+        RecibirMensaje(f2,r2)
+      si (ID = 3)
+        RecibirMensaje(f3,r3)
+      si (ID = 4)
+        RecibirMensaje(f4,r4)
+  fin
+  proceso EnvioIDyEsquinas (E x: numero; E y: numero)
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+    EnviarMensaje(4,r4)
+    EnviarMensaje(x,r1)
+    EnviarMensaje(x,r2)
+    EnviarMensaje(x,r3)
+    EnviarMensaje(x,r4)
+    EnviarMensaje(y,r1)
+    EnviarMensaje(y,r2)
+    EnviarMensaje(y,r3)
+    EnviarMensaje(y,r4)
+  fin
+areas
+  cuadrante: AreaPC (2,2,10,10)
+  aJ: AreaP (1,1,1,1)
+  a1: AreaP (2,1,2,1)
+  a2: AreaP (3,1,3,1)
+  a3: AreaP (4,1,4,1)
+  a4: AreaP (5,1,5,1)
+robots
+  robot robot1
+  variables
+    x,y,ID,f,av,ca: numero
+    ok: boolean
+  comenzar
+    av:= PosAv
+    ca:= PosCa
+    RecibirMensaje(ID,rJ)
+    RecibirMensaje(x,rJ)
+    RecibirMensaje(y,rJ)
+    ok:= V
+    f:= 0
+    mientras (ok)
+      BloquearEsquina(x,y)
+      Pos(x,y)
+      si (HayFlorEnLaEsquina)
+        f:= f + 1
+        tomarFlor
+      sino
+        ok:= F
+      Pos(av,ca)
+      LiberarEsquina(x,y)
+    EnviarMensaje(ID,rJ)
+    EnviarMensaje(f,rJ)
+  fin
+  robot robotJ
+  variables
+    x,y,f1,f2,f3,f4,idmax,fmax: numero
+  comenzar 
+    Random(x,2,10)
+    Random(y,2,10)
+    EnvioIDyEsquinas(x,y)
+    reciboF(f1,f2,f3,f4)
+    calcularMaximo(f1,f2,f3,f4,idmax,fmax)
+    Informar(idmax)
+    Informar(fmax)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  r4: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, cuadrante)
+  AsignarArea(r2, cuadrante)
+  AsignarArea(r3, cuadrante)
+  AsignarArea(r4, cuadrante)
+  AsignarArea(r1, a1)
+  AsignarArea(r2, a2)
+  AsignarArea(r3, a3)
+  AsignarArea(r4, a4)
+  AsignarArea(rJ, aJ)
+  Iniciar(rJ, 1,1)
+  Iniciar(r1, 2,1)
+  Iniciar(r2, 3,1)
+  Iniciar(r3, 4,1)
+  Iniciar(r4, 5,1)
+fin

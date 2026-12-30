@@ -1,0 +1,80 @@
+programa punto3A
+procesos
+  proceso juntarFlores (ES f: numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+  fin
+  proceso juntarPapeles (ES p: numero)
+  comenzar
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+      p:= p + 1
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robotInformanteF
+  variables
+    f: numero
+  comenzar
+    derecha
+    f:= 0
+    RecibirMensaje(f,b1)
+    juntarFlores(f)
+    repetir 9
+      mover
+      juntarFlores(f)
+    Informar(f)
+  fin
+  robot robotInformanteP
+  variables
+    p: numero
+  comenzar
+    derecha
+    p:= 0
+    RecibirMensaje(p,a1)
+    juntarPapeles(p)
+    repetir 9
+      mover
+      juntarPapeles(p)
+    Informar(p)
+  fin
+  robot robotF
+  variables
+    f: numero
+  comenzar
+    derecha
+    juntarFlores(f)
+    repetir 9
+      mover
+      juntarFlores(f)
+    EnviarMensaje(f,b2)
+  fin
+  robot robotP
+  variables
+    p: numero
+  comenzar
+    derecha
+    juntarPapeles(p)
+    repetir 9
+      mover
+      juntarPapeles(p)
+    EnviarMensaje(p,a2)
+  fin
+variables
+  a1: robotP
+  b1: robotF
+  a2: robotInformanteP
+  b2: robotInformanteF
+comenzar
+  AsignarArea(a1, ciudad)
+  AsignarArea(b1, ciudad)
+  AsignarArea(a2, ciudad)
+  AsignarArea(b2, ciudad)
+  Iniciar(a1, 1,1)
+  Iniciar(b1, 1,5)
+  Iniciar(a2, 11,1)
+  Iniciar(b2, 11,5)
+fin

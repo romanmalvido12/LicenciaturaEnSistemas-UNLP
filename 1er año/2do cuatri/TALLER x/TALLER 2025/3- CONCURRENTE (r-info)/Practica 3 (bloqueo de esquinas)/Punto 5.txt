@@ -1,0 +1,105 @@
+programa punto5
+procesos
+  proceso envioID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+    EnviarMensaje(4,r4)
+  fin
+
+  proceso calcularMax (ES cant1: numero; ES cant2: numero; ES cant3: numero; ES cant4: numero; ES ganador: numero; ES cantGanador: numero)
+  comenzar
+    ganador:= 1
+    cantGanador:= cant1
+    si (cant2 > cantGanador)
+      ganador:= 2
+      cantGanador:= cant2
+    si (cant3 > cantGanador)
+      ganador:= 3
+      cantGanador:= cant3
+    si (cant4 > cantGanador)
+      ganador:= 4
+      cantGanador:= cant4
+  fin
+  proceso recibir (ES cant1: numero; ES cant2: numero; ES cant3: numero; ES cant4: numero)
+  variables
+    ID: numero
+  comenzar
+    repetir 4
+      RecibirMensaje(ID,*)
+      si (ID = 1)
+        RecibirMensaje(cant1,r1)
+      si (ID = 2)
+        RecibirMensaje(cant2,r2)
+      si (ID = 3)
+        RecibirMensaje(cant3,r3)
+      si (ID = 4)
+        RecibirMensaje(cant4,r4)
+  fin
+  proceso hacer (E av: numero; ES ca: numero; ES ok: boolean; ES cant: numero)
+  comenzar
+    BloquearEsquina(11,11)
+    Pos(11,11)
+    si (HayFlorEnLaEsquina)
+      tomarFlor
+      Pos(av,ca)
+      LiberarEsquina(11,11)
+      depositarFlor
+      mover
+      ca:= ca + 1
+      cant:= cant + 1
+    sino
+      Pos(av,ca)
+      LiberarEsquina(11,11)
+      ok:= F
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robotJ
+  variables
+    cant1,cant2,cant3,cant4,ganador,cantGanador: numero
+  comenzar
+    envioID
+    ganador:= -1
+    cantGanador:= -1
+    recibir(cant1,cant2,cant3,cant4)
+    calcularMax(cant1,cant2,cant3,cant4,ganador,cantGanador)
+    Informar(ganador)
+    Informar(cantGanador)
+  fin
+  
+  robot robot1
+  variables
+    av,id,ca,cant: numero
+    ok: boolean
+  comenzar
+    RecibirMensaje(id,rJ)
+    av:= PosAv
+    ca:= PosCa
+    ok:= V
+    cant:= 0
+    mientras (ok)
+      hacer(av,ca,ok,cant)
+    EnviarMensaje(id,rJ)
+    EnviarMensaje(cant,rJ)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  r4: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(r4, ciudad)
+  AsignarArea(rJ, ciudad)
+  Iniciar(r1, 4,1)
+  Iniciar(r2, 6,1)
+  Iniciar(r3, 8,1)
+  Iniciar(r4, 10,1)
+  Iniciar(rJ, 1,1)
+fin

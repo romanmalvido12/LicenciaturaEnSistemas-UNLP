@@ -1,0 +1,141 @@
+programa punto2
+procesos
+  proceso darseVuelta
+  comenzar
+    repetir 2
+      derecha
+  fin
+  proceso final (ES r: numero; ES pOf: numero; ES primero: numero)
+  comenzar
+    mover
+    si (r = 1)
+      primero:= 1
+      juntarFlor(pOf)
+      derecha
+      BloquearEsquina(16,16)
+      mover
+      juntarFlor(pOf)
+      darseVuelta
+      LiberarEsquina(16,16)
+      mover
+    sino
+      primero:= 2
+      juntarPapel(pOf)
+      izquierdaa
+      BloquearEsquina(16,16)
+      mover
+      juntarPapel(pOf)
+      darseVuelta
+      LiberarEsquina(16,16)
+      mover
+  fin
+  proceso recorridoCreciente (ES r: numero; ES pOf: numero)
+  variables
+    x,cOd: numero
+  comenzar
+    cOd:= 1
+    x:= 2
+    repetir 4
+      escalon(x,r,pOf,cOd)
+    Informar(pOf)
+  fin
+  
+  proceso recorridoDecreciente (ES r: numero; ES pOf: numero)
+  variables
+    x,cOd,primero: numero
+  comenzar
+    x:= 5
+    cOd:= 2
+    repetir 4
+      escalon(x,r,pOf,cOd)
+    final(r,pOf,primero)
+    EnviarMensaje(primero,rJefe)
+  fin
+  
+  proceso escalon (ES x: numero; E r: numero; ES pOf: numero; E cOd: numero)
+  comenzar
+    repetir x  {tamanio del semi escalon}
+      si (r = 1)
+        juntarFlor(pOf)
+      sino
+        juntarPapel(pOf)
+      mover
+    si (r = 1) {muevo a la izq o der respectivamente}
+      derecha
+    sino
+      izquierdaa
+    repetir x {repito de nuevo el semi escalon}
+      {chequeo}
+      si (r = 1)
+        juntarFlor(pOf)
+      sino
+        juntarPapel(pOf)
+      mover
+    si (r = 1){posicion original}
+      izquierdaa
+    sino
+      derecha
+    si (cOd = 1)  {1 = creciente}
+      x:= x + 1 {semiescalon + 1}
+    sino  
+      x:= x - 1 {semiescalon -1}
+  fin
+  proceso izquierdaa
+  comenzar
+    repetir 3
+      derecha
+  fin
+  proceso juntarFlor (ES pOf: numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      pOf:= pOf + 1
+  fin
+  proceso juntarPapel (ES pOf: numero)
+  comenzar
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+      pOf:= pOf + 1
+  fin
+areas
+  ciudad: AreaP (1,1,31,30)
+robots
+  robot robot1F
+  variables
+    pOf,r: numero
+  comenzar
+    r:= 1
+    pOf:= 0
+    recorridoDecreciente(r,pOf) {mando cant de papeles, quien es}
+    recorridoCreciente(r,pOf) {mando cant de papeles, quien es}
+  fin
+  
+  robot robot2P
+  variables
+    pOf,r: numero
+  comenzar
+    r:= 2
+    pOf:= 0
+    recorridoDecreciente(r,pOf) {mando cant de papeles, quien es}
+    recorridoCreciente(r,pOf) {mando cant de papeles, quien es}
+  fin
+  
+  robot robotJ
+  variables
+    primero: numero
+  comenzar
+    RecibirMensaje(primero,*)
+    Informar(primero)
+  fin
+variables
+  r1: robot1F
+  r2: robot2P
+  rJefe: robotJ
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(rJefe, ciudad)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 31,1)
+  Iniciar(rJefe, 15,1)
+fin

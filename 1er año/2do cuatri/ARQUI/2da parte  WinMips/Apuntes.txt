@@ -1,0 +1,86 @@
+Apuntes WinMips
+
+Teniamos un procesador SX88 que tenia instrucciones complejas (CISC)
+Ahora veremos un procesador RISC con un conjunto de instrucciones reducidas llamadas MIPS 
+
+Caracteristicas del RISC (lo vemos en WinMips): 1- Realiza varias instrucciones al mismo tiempo
+2- Las instrucciones se organizan en fases
+3- Se usa el paralelismo entre fases, por lo que pueden ocurrir atascos
+
+La ejecucion segmentada, a diferencia de la secuencial, comienza a ejecutar las fases mientras hay otras ya 
+ejecutandose. En la secuencial no pasaba esto porque se ejecutaba la instruccion 2 recien cuando la 1 habia
+terminado de realizar su trabajo. Por lo que pueden ocurrir atascos
+
+Las fases son 5, pero la del medio, EX (que se ve mucho mas grande en el grafico), tarda mas que las otras
+
+--------
+
+REGISTROS: hay 32 de uso general (64 bits), se simbolizan con la letra "r"
+r0 siempre vale 0, hay hasta el r31
+
+VARIABLES: (org1000 = .data) Inicia en la posc de memoria 0
+.byte = 8 bits
+.word16 = 16 bits
+.word32 = 32 bits
+.word = 64 bits
+
+DATOS:
+	Inicio de programa: .code
+	Inicio de variables: .data
+
+
+	Suma: DADD 
+	Suma con valor inmediato: DADDI
+	Resta: DSUB
+	Multiplicacion: DMUL
+	Division: DDIV
+
+	Hexadecimal: FDh <> 0xFD  (en vez de la h al final ponemos "0x" al inicio para indicar que es hexa)
+	XOR con valor inmediato: XORI
+	El "MOV" no existe por lo que se inicializa algun registro con daddi
+
+ATASCOS: 
+1- RAW: "read after write" El atasco se produce cuando una instruccion quiere leer algo que no se ha escrito
+Solucionamos este atasco mediante software ordenando sentencias, es decir, tratando de ordenar para que no
+haya 2 daddi juntos que usan el mismo registro producen 2 atascos por lo que, si tenemos alguna linea de
+codigo la cual no necesita estar si o si mas abajo la ponemos entre medio y asi, al menos, evitamos un atasco
+Lo importante de esto es que los ATASCOS son MALOS y los debemos EVITAR siempre que podamos
+
+FORWARDING: es una opcion de "hardware" que habilitamos desde la configuracion para simularlo y utiliza
+un buffer que evita atascos. No se al 100% como funciona pero hay que tenerlo habilitado para que ayude.
+
+
+2- POR DEPENDENCIA DE CONTROL (saltos): atasco cuando en vez de loopear no salta y ejecuta una linea
+siguiente la cual NO se debio inicar la ejecucion por lo que suma un atasco.
+La solucion es, en caso de tener condicion y que la cantidad de veces ameriten (sean muchas repeticiones)
+habilitamos el BTB el cual deja prendida la opcion de saltar en el loop.
+De arranque habilitar el BTB (en configuracion) tiene un coste de 4 interrupiones, 2 cuando entra y 2 cuando
+sale del loop por lo que en iteraciones menores a 4 saltos no es conveniente
+
+------------
+DATOS PRACTICA: LEE= LD. GUARDA= SD.
+
+LD: LEO y GUARDO en RX, lo que esta en MEMORIA (var)    =   MOV R1, A (r0)  = mover a r1 lo que esta en A 
+SD: GUARDO lo que esta en RX, en la var                 = SD se lee al reves, guardo en A lo que esta en R1
+SLT: GUARDA en r3 un "1" si  r1 < r2
+slt r3, r1, r2
+
+
+Los bnez se usan asi:   bnez r3, mayorB
+Va el registro que necesitamos saber si es 0 escrito luego del bnez, despues de la coma va la Etiqueta
+
+
+En DESPLAZAMIENTO, cuando quiero acceder a B desde A, tengo que poner un registro anteriormente en 8 (si la 
+distancia es de 8 BYTES por ser .word los 2) y entonces haciendo
+daddi r5, r0, 8 ; r5=8 (desplazamiento)
+ld r3, r1 (r5) ; si r1 es A, accedo a B desde A+8 = B
+
+para DESPLAZAMIENTO hay que tener en cuenta estas posiciones de memoria:
+A: .word 0  ;  00h
+B: .word 0  ;  08h
+C: .word 0  ;  10h (16 decimal)
+D: .word 0  ;  18h (24 decimal)
+
+ESTOS DESPLAZAMIENTOS SE USAN PRINCIPALMENTE PARA ACCEDER A LOS DISTINTOS VALORES DE UN VECTOR:
+
+Leer un numero o caracter por TECLADO:

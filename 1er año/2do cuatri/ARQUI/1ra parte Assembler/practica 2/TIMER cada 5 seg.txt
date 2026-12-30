@@ -1,0 +1,57 @@
+CONT EQU 10H
+COMP EQU 11H
+
+EOI EQU 20H
+IMR EQU 21H
+INT1 EQU 25H
+
+;24H;  0 = F10 
+;25H;  1 = TIMER 
+;26H;  2 = H.S. 
+;27H;  3 = CMDA
+
+ORG 1000H
+MSJ DB "TIMER IMPRIME CADA 5 SEGUNDOS"
+FIN DB "?"
+
+ORG 40   ; ULTIMO PASO guardo en la memoria el ID X 4 (sin h) porque
+DIRECCION DW 3000H ; el PIC va a buscar la subrutina a ejecutar ahi 
+; cuando ocurra la interrupcion
+
+ORG 3000H ; LA SUBRUTINA IMPRIMIR CONSTA DE 3 ETAPAS
+
+IMPRIMIR: MOV AL, 0
+          OUT CONT, AL
+          MOV BX, OFFSET MSJ ; 1- imprimir mediante int x software
+          MOV AL, OFFSET FIN - OFFSET MSJ
+          INT 7
+
+          MOV AL, 20H ; 3- avisar al eoi que ya se imprimio
+          OUT EOI, AL
+IRET
+
+
+ORG 2000H 
+; 1) CONFIGURO PIC (IMR e ID)
+CLI
+
+MOV AL, 11111101b
+OUT IMR, AL
+
+MOV AL, 10
+OUT INT1, AL
+
+; 2) CONFIGURAR EL TIMER dentro del STI y CLI
+MOV AL, 0
+OUT CONT, AL
+MOV AL, 5
+OUT COMP, AL
+
+STI
+
+; 3) 
+LOOP: JMP LOOP
+
+      
+INT 0
+END

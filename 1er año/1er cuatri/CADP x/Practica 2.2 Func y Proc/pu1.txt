@@ -1,0 +1,36 @@
+//1. Responda las preguntas en relación al siguiente programa:
+
+program Ejercicio3;
+
+//procedure suma(num1: integer; var num2:integer);         a) //  (var m: integer)  'm' esta pasada por referencia
+//procedure suma(num1: integer; num2:integer);             b) // aca num2 esta pasada por valor
+procedure suma(var num1: integer; var num2:integer);       // c)   
+begin
+num2 := num1 + num2;
+num1 := 0;
+end;
+
+var
+i, x : integer;
+begin
+read(x);             //leo la variable x
+for i:= 1 to 5 do
+suma(i,x);
+write(x);            //imprimo las variable x }
+end.
+
+{a. ¿Qué imprime si se lee el valor 10 en la variable x ?
+
+//rta: 25
+
+b. ¿Qué imprime si se lee el valor 10 en la variable x y se cambia el encabezado del procedure por:
+procedure suma(num1: integer; num2:integer);
+
+//rta: devuelve 10 porque, al estar num2 pasado por valor, el procedure NO modifica el valor de X
+//en el programa principal
+
+c. ¿Qué sucede si se cambia el encabezado del procedure por:
+procedure suma(var num1: integer; var num2:integer);}
+
+//rta: no modifica nada, imprime 25 igual, modificaria en todo caso a 'i' pero no hay nada
+//en el programa principal con referencia a esa variable

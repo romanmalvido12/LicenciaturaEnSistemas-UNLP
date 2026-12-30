@@ -1,0 +1,53 @@
+programa ejemplo
+procesos
+  proceso recorrer(ES contador: numero)
+  comenzar
+    agarrarF(contador)
+    repetir 9
+      agarrarF(contador)
+      mover
+  fin
+  proceso agarrarF(ES contador: numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      contador:= contador + 1
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    contador: numero
+    otro: numero
+  comenzar
+    contador:= 0
+    otro:= 0
+    recorrer(contador)
+    EnviarMensaje(contador,r2)
+    RecibirMensaje(otro,r2)
+    si (contador > otro)
+      Informar (contador - otro)
+  fin
+  robot robot2
+  variables
+    contador: numero
+    otro: numero
+  comenzar
+    contador:= 0
+    otro:= 0
+    recorrer(contador)
+    EnviarMensaje(contador,r1)
+    RecibirMensaje(otro,r1)
+    si (contador > otro)
+      Informar (contador - otro)
+  fin
+variables
+  r1: robot1
+  r2: robot2  
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 2,11)
+fin

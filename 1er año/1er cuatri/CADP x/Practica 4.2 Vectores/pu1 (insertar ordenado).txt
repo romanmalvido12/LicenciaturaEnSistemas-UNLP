@@ -1,0 +1,66 @@
+{1. a. Dado un vector de enteros de a lo sumo 500 valores, realice un módulo que reciba dicho vector y un valor
+n y retorne si n se encuentra en el vector o no.  // BUSQUEDA DESORDENADA (function xq devuelve un boolean)
+b. Modifique el módulo del inciso a. considerando ahora que el vector se encuentra ordenado de manera
+ascendente.}
+
+program pu1pr42;
+const
+DF = 500;
+type
+vector = array [1..DF] of integer;
+procedure cargar (var v : vector; var DLL : integer);   //cargar
+var
+valor: integer;
+begin
+DLL:= 0;
+readln(valor);
+while ((DLL < DF) and (valor <> -1)) do begin
+readln(valor);
+DLL:= DLL + 1;   //con el < del while preg 499 y carga el 500, cuando pregunta el 500 para cargar el 501 ya no entra
+v[DLL]:= valor;
+end;
+end;
+
+function buscarDesordenado(v :vector; x :integer; DLL : integer) : boolean;   //buscarDesordenado
+var
+ok:boolean;
+pos: integer;  //necesita un indice para recorrer el vector y buscar
+begin
+ok:= false;
+pos:= 0;
+	while ((pos < DLL) and (not ok)) do begin
+		if (v[pos] = x) then 
+			ok:= true
+		else
+			pos:= pos + 1;       //si no lo encuentra sigo recorriendo el vector
+	end;
+buscarDesordenado:= ok;
+end;
+//B. busqueda mejorada ordenada
+function busquedaMejorada(v:vector; numero:integer; DLL:integer):boolean;
+var
+    pos:integer;
+begin
+    pos:=1;
+    while((pos <= DLL) and (v[pos] < numero)) do  // pos menor o igual a DL (cambia a si fuera ordenado, en ordenado es solo menor)
+    begin                                        //mientras no se acabe el vector   Y   lo que hay en esa posicion sea menor q el nro buscado
+        writeln('Posicion: ',pos);    //va leyendo las posiciones menores del nro 
+        pos:=pos+1;                // y le suma uno hasta que el nro es mas grande que lo que hay en la ult posicion leida
+    end;
+    // sale del while cuando pasa esto de arriba
+   if((pos <= DLL) and (v[pos] = numero)) then   //pregunta la misma condicion del while (para saber si salio por superar al nro o por terminar el vector)  y si esa posicion contiene un nro = al nro buscado
+   busquedaMejorada:=true        //si esa posicion tiene el nro
+    else
+        busquedaMejorada:=false; // si esa posicion no tiene el nro (o sea contiene algo mayor) ya ninguna lo tendra porque es ordenado
+// PP
+var
+v:vector;
+DL, N: integer;
+begin
+N:= 0;
+cargar(v,DL);
+read(N);
+buscarDesordenado(v,N,DL);
+if (buscarDesordenado(v,N,DL))then writeln('Se encontro el numero'); else write('no se encontro el nro');
+if (busquedaMejorada(v,N,DL))then writeln('Se encontro el numero'); else write('no se encontro el nro');
+end.

@@ -1,0 +1,31 @@
+{a. Realizar un módulo que reciba como parámetro un número entero y retorne la cantidad de dígitos que
+posee y la suma de los mismos.
+b. Utilizando el módulo anterior, realizar un programa que lea una secuencia de números e imprima la
+cantidad total de dígitos leídos. La lectura finaliza al leer un número cuyos dígitos suman exactamente 10, el
+cual debe procesarse.}
+
+program ej7;
+/////// MODULO ////////
+procedure cantidade(var num:integer);
+var
+dato: integer;
+begin
+if (num >= 0 and num <= 9) then begin
+dato:= 1;
+else 
+if (num >= 10 and num <= 99) then
+dato:= 2;
+else 
+dato:= 3;
+end;
+
+end;
+
+/////// PP ///////
+
+var
+num: integer;
+begin
+readln(num);
+writeln('La cantidad de digitos que posee es de: ', cantidade(num));
+end.

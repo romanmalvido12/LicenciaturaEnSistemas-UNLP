@@ -1,0 +1,107 @@
+programa punto4B
+procesos
+  proceso reciboElUltimo (ES ultimo: numero)
+  variables
+    ID,x: numero
+  comenzar
+    x:= 1
+    mientras (x<5)
+      RecibirMensaje(ID,*)
+      si (x=4)
+        ultimo:= ID
+      x:= x + 1
+  fin
+
+  proceso esquina11 (E av: numero; E ca: numero)
+  comenzar
+    BloquearEsquina(11,11)
+    Pos(11,11)
+    depositarFlor
+    Pos(av,ca)
+    LiberarEsquina(11,11)
+  fin
+  
+  proceso esquina10 (ES ok: boolean; E av: numero; E ca: numero)
+  comenzar
+    BloquearEsquina(10,10)
+    Pos(10,10)
+    si (HayFlorEnLaEsquina)
+      tomarFlor
+    sino
+      ok:= F
+    Pos(av,ca)
+    LiberarEsquina(10,10)
+  fin
+  
+  proceso EnvioID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+    EnviarMensaje(4,r4)
+  fin
+
+areas
+  cuadrante: AreaPC (10,10,11,11)
+  aJ: AreaP (1,1,1,1)
+  a1: AreaP (9,9,9,9)
+  a2: AreaP (9,10,9,10)
+  a3: AreaP (9,11,9,11)
+  a4: AreaP (9,12,9,12)
+
+robots
+  robot robot1
+  variables
+    ID,f,av,ca: numero
+    ok: boolean
+  comenzar
+    av:= PosAv
+    ca:= PosCa
+    RecibirMensaje(ID,rJ)
+    ok:= V
+    f:= 0
+    mientras(ok = V)
+      esquina10(ok,av,ca)
+      si (ok)
+        esquina11(av,ca)
+    EnviarMensaje(ID,rJ)
+  fin
+  
+  robot robotJ
+  variables
+    ultimo,f: numero
+  comenzar
+    EnvioID
+    ultimo:= -1
+    reciboElUltimo(ultimo)
+    Informar(ultimo)
+    Pos(11,11)
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+    Informar(f)
+  fin
+
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  r4: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, cuadrante)
+  AsignarArea(r2, cuadrante)
+  AsignarArea(r3, cuadrante)
+  AsignarArea(r4, cuadrante)
+  AsignarArea(rJ, cuadrante)
+  AsignarArea(r1, a1)
+  AsignarArea(r2, a2)
+  AsignarArea(r3, a3)
+  AsignarArea(r4, a4)
+  AsignarArea(rJ, aJ)
+  Iniciar(rJ, 1,1)
+  Iniciar(r1, 9,9)
+  Iniciar(r2, 9,10)
+  Iniciar(r3, 9,11)
+  Iniciar(r4, 9,12)
+fin

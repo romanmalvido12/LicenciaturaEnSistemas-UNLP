@@ -1,0 +1,17 @@
+program alcance4b;
+{procedure uno;
+begin
+a := 1;
+writeln(a);
+end;}
+var a,b: integer;  //variables locales al P.P.
+begin
+a:= 1;
+b:= 2;
+{uno;}
+writeln(b, a);   //b:2 //a:1
+end.
+ 
+//si no me equivoco el procedure esta al pedo, porque no encuentra
+//ni V.G. ni V.L. dentro del procedure, por lo que no encuentra 'a' y da error
+//por eso puse entre llaves lo relacionado a procedure 'uno'

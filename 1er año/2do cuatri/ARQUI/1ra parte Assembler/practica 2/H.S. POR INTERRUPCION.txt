@@ -1,0 +1,68 @@
+DATO EQU 40H
+ESTADO EQU 41H
+
+EOI EQU 20H
+IMR EQU 21H
+INT2 EQU 26H
+
+;24H;  0 = F10 
+;25H;  1 = TIMER 
+;26H;  2 = H.S. 
+;27H;  3 = CMDA
+
+ORG 1000H
+MSJ DB "HANDSHAKE"
+FIN DB "?"
+ORG 3000H 
+IMPRIMIR: ; SUBRUTINA QUE CUANDO OCURRE UNA INTERRUPCION IMPRIME 
+PUSH AX ; por las dudas guardo ax en la pila xq usaré AL
+
+MOV AL, [BX]  ; TOMO EL CARACTER EN AL
+OUT DATO, AL     ; LO MANDO AL REGISTRO
+INC BX         ;INCREMENTO
+
+MOV AL, 20H ;CONFIGURO EL EOI
+OUT EOI, AL  
+
+POP AX 
+
+IRET
+ORG 2000H 
+;pongo manualmente en el ID que elegí x4, la etiqueta de la subrutina
+MOV AX, IMPRIMIR;TOMO EN AX LA ETIQUETA
+MOV BX, 40 ; eligo la etiqueta (10) y la multiplico x4 para ubicar
+MOV [BX], AX; la subrutina ahi
+
+; configurar PIC (IMR y ID)
+CLI
+MOV AL, 10  ; A) PIC, mando el ID elegido al INT que corresponde, en
+OUT INT2, AL ; este caso el 2 porque es H.S. Para llegar a la posicion
+;de memoria que tiene la subrutina el programa resuelve solo la multipl. x4
+;por eso solo pongo el ID elegido, NO la posicion de memoria.
+
+MOV AL, 11111011b; B) IMR, activo con 0 el h.s.
+OUT IMR, AL
+STI
+
+;3) Mando a BX el offset del mensaje 
+MOV BX, OFFSET MSJ 
+
+
+;4) configuro en estado al bit 7 como interrupcion
+IN AL, ESTADO;CONFIGURO ESTADO PARA INTERRUPCIONES (1)
+OR AL, 10000000b
+OUT ESTADO, AL
+
+;5)HAGO EL LOOP QUE SOLO verifica CUANDO TERMINA DE IMPRIMIR EL MSJ Y corta.
+;PERO QUE SEA LOOP PARA QUE CUANDO SE INTERRUMPA IMPRIMA
+POLL: CMP BX, OFFSET FIN
+      JNZ POLL
+      
+;6) Desactivo el H.S. en el estado
+IN AL, ESTADO
+AND AL, 01111111b ;seria como poner al h.s. por polling
+OUT ESTADO, AL
+
+loop: jmp loop
+INT 0
+END

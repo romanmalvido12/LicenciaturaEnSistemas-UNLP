@@ -1,0 +1,19 @@
+program alcance4a;
+var a,b: integer;   //este tiene variables globales
+procedure uno;
+begin
+a := 5;
+writeln(a);
+end;
+begin
+a:= 1;
+b:= 2;
+uno;
+writeln(b);   //b:2  //a:5
+writeln(a)
+end.
+
+//al ser variables globales lo que toma el procedure, modifica el valor de 'a' porque 
+//el procedure 'uno' se ejecuto luego de la asignacion de valores en el P.P.
+//Sin el uso de V.G. lo que se debe hacer para que 'a' sea modificada es
+//un procedure con parametro de E/S.

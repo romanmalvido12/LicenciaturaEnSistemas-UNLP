@@ -1,0 +1,78 @@
+{5. Utilizando los módulos implementados en el ejercicio 4, realizar un programa que lea números enteros
+desde teclado (a lo sumo 100) y los almacene en un vector. La carga finaliza al leer el número 0. 
+B) Al finalizar la carga, se debe intercambiar la posición del mayor elemento por la del menor elemento, e informe la
+operación realizada de la siguiente manera: “El elemento máximo ... que se encontraba en la posición ...
+fue intercambiado con el elemento mínimo ... que se encontraba en la posición ...”.}
+//o sea que hay que hacer dos procedure (min y max CON guardado de posicion tambien) y otro para intercambiar
+program ej5pr4-1;
+const
+DF = 100;
+type
+vector = array [1..DF] of integer;  //vector
+procedure cargar (v: vector; var DL: integer); //lee y carga el vector aca
+var
+valor: integer; //hay que hacer esta var si o si para la condicion del while, porque no se puede usar el indice del vector para leer directamente y que no se sabe cuantos se van a leer
+begin
+DL:= 0;   //el mismo contador de la DL es el indice de recorrido del while
+writeln('Ingrese numeros enteros');  //lee
+readln(valor);
+while (DL < DF and valor <> 0) do begin  //mientras DL sea menor a DF   and   la carga finaliza al leer 0 (en el ultimo pregunta por el 100, y como no es true la condic NO entra al while ni se carga el 101)
+DL:= DL + 1;  //DL=1
+v[DL]:= valor  
+writeln('Ingrese numeros enteros');  //lee de vuelta
+readln(valor);
+end;
+end;
+
+procedure valormin (v:vector; var minn : integer ; var pos : integer);   //procedure valormin
+var
+i, valor: integer;
+begin
+for i:= 1 to DL do begin
+valor:= v[i];
+if (valor < minn) then
+minn:= valor;
+pos:= i;
+end;
+end;
+procedure valormax (v:vector; var maxx : integer; var pos:integer);  //procedure valormax
+var
+i, valor: integer;
+begin
+for i:= 1 to DL do begin
+valor:= v[i];
+if (valor > maxx) then
+maxx:= valor;
+pos:= i;
+end;
+end;
+
+procedure IntercambiarValor(var v:vector; pmax,pmin:integer);   //procedure intercambiar, VECTOR POR REFERENCIA
+var                                                             //PORQUE LO MODIFICA 
+    valor : integer;
+begin
+    valor:= v[pmax]; //  1. guarda en 'valor' el valor que hay en la posicion max
+    v[pmax]:= v[pmin]; //  2. le asigna a la posic max lo que hay en la posic minima
+    v[pmin]:= valor;  //  3. le asigna a la posic min lo que se guardo en valor
+end;
+
+
+{ --------------------PP-------------------- }
+var
+DL, vmin, vmax, pmin, pmax: integer;
+v: vector;
+begin
+vmin:= 999;
+vmax:= -999;
+pmin:= 0;
+pmax:= 0;
+cargar(v, DL);
+valormin(v, vmin, pmin);
+valormax(v, vmax, pmax);
+
+IntercambiarValor(numeros,pmax,pmin);
+
+writeln('El elemento maximo ', vmax,' que se encontraba en la posicion ',pmax,' fue intercambiado con el elemento minimo ',vmin,' que se encontraba en la posicion ',pmin);
+end.
+
+// procedure intercambiar, minimo y maximo, y cargar con while (cant de DL indefinida)

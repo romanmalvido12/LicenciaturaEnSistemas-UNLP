@@ -1,0 +1,162 @@
+programa punto4
+procesos
+  proceso EnviarIDganadorX4 (E IDganador: numero)
+  comenzar
+    EnviarMensaje(IDganador,r1)
+    EnviarMensaje(IDganador,r2)
+    EnviarMensaje(IDganador,r3)
+    EnviarMensaje(IDganador,r4)
+  fin
+  proceso destrabarRobots
+  comenzar
+    EnviarMensaje(F,r1)
+    EnviarMensaje(F,r2)
+    EnviarMensaje(F,r3)
+    EnviarMensaje(F,r4)
+  fin
+  proceso calcularMax (ES cant1: numero; ES cant2: numero; ES cant3: numero; ES cant4: numero; ES IDganador: numero)
+  variables
+    aux: numero
+  comenzar
+    aux:= cant1
+    IDganador:= 1
+    si (cant2 > aux)
+      IDganador:= 2
+    si (cant3 > aux)
+      IDganador:= 3
+    si (cant4 > aux)
+      IDganador:= 4
+  fin
+  proceso recMensX4ySuma (E aleat: numero; ES cT: numero;ES cant1: numero; ES cant2: numero; ES cant3: numero; ES cant4: numero)
+  comenzar
+    si (aleat = 1)
+      RecibirMensaje(cT,r1)
+      cant1:= cant1 + cT
+    si (aleat = 2)  
+      RecibirMensaje(cT,r2)
+      cant2:= cant2 + cT
+    si (aleat = 3)
+      RecibirMensaje(cT,r3)
+      cant3:= cant3 + cT
+    si (aleat = 4)
+      RecibirMensaje(cT,r4)
+      cant4:= cant4 + cT
+  fin
+  proceso esquinaOriginal (E quienSoy: numero)
+  comenzar
+    si (quienSoy = 1)
+      Pos(25,1)
+    si (quienSoy = 2)
+      Pos(30,1)
+    si (quienSoy = 3)
+      Pos(35,1)
+    si (quienSoy = 4)
+      Pos(40,1)
+  fin
+  proceso juntoYcuento (ES cont: numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      cont:= cont + 1
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+      cont:= cont + 1
+  fin
+  proceso esqRandomyJunto (ES cont: numero)
+  variables
+    x,y: numero
+  comenzar
+    Random(x,25,75)
+    Random(y,25,75)
+    Pos(x,y)
+    juntoYcuento(cont)
+  fin
+  proceso envioOKalRandom (E aleat: numero)
+  comenzar
+    si (aleat = 1)
+      EnviarMensaje(V,r1)
+    si (aleat = 2)
+      EnviarMensaje(V,r2)
+    si (aleat = 3)
+      EnviarMensaje(V,r3)
+    si (aleat = 4)
+      EnviarMensaje(V,r4)
+  fin
+  proceso enviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+    EnviarMensaje(4,r4)
+  fin
+areas
+  aR1: AreaP (25,1,25,1)
+  aR2: AreaP (30,1,30,1)
+  aR3: AreaP (35,1,35,1)
+  aR4: AreaP (40,1,40,1)
+  aJefe: AreaP (1,1,1,1)
+  cuadrado: AreaPC (25,25,75,75)
+robots
+  robot robot1
+  variables
+    quienSoy,cont,ganador: numero
+    ok: boolean
+  comenzar
+    ok:= F
+    ganador:= -1
+    RecibirMensaje(quienSoy,rJefe) 
+    RecibirMensaje(ok,rJefe) {aca queda esperando}
+    mientras (ok)
+      esqRandomyJunto(cont)  {me pos en esq random y junto, tengo la cant de pyf juntadas en cont}
+      esquinaOriginal(quienSoy) {Pos (esquina original) }
+      EnviarMensaje(cont,rJefe)
+      RecibirMensaje(ok,rJefe) {quedo en espera de un ok (true calcula y para salir falso}
+    RecibirMensaje(ganador, rJefe)
+    si (quienSoy = ganador)
+      Pos(50,50)
+  fin
+  robot robot2
+  variables
+    aleat: numero
+    reciboDe: numero
+    cant1,cant2,cant3,cant4: numero
+    cT: numero
+    IDganador: numero
+  comenzar
+    cant1:= 0
+    cant2:= 0
+    cant3:= 0
+    cant4:= 0
+    IDganador:= -1
+    cT:= 0
+    enviarID
+    repetir 10
+      Random(aleat,1,4){random id entre 1 y 4}
+      envioOKalRandom(aleat){modularizar, verifico que ID es, si es 1 envia ok a r1}
+      recMensX4ySuma(aleat,cT,cant1,cant2,cant3,cant4) {RecibirMensajeMod x4(cantF,)si recibo de 1 cuento en 1 las fyp}
+    calcularMax(cant1,cant2,cant3,cant4,IDganador) {calculaMax de los 4 Y DEVUELVE el ID ganador}
+    destrabarRobots {Destraba los 4 robots enviando falso}
+    EnviarIDganadorX4(IDganador) {Envia Id ganador a todos}
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  r4: robot1
+  rJefe: robot2
+comenzar
+  AsignarArea(r1, cuadrado)
+  AsignarArea(r1, aR1)
+  AsignarArea(r2, cuadrado)
+  AsignarArea(r2, aR2)
+  AsignarArea(r3, cuadrado)
+  AsignarArea(r3, aR3)
+  AsignarArea(r4, cuadrado)
+  AsignarArea(r4, aR4)
+  AsignarArea(rJefe, aJefe)
+  Iniciar(r1, 25,1)
+  Iniciar(r2, 30,1)
+  Iniciar(r3, 35,1)
+  Iniciar(r4, 40,1)
+  Iniciar(rJefe, 1,1)
+fin

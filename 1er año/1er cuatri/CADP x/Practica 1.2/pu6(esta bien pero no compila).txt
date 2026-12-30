@@ -1,0 +1,33 @@
+//6. Realizar un programa que lea información de 200 productos de un supermercado. De cada producto
+//se lee código y precio (cada código es un número entre 1 y 200). Informar en pantalla:
+//- Los códigos de los dos productos más baratos.
+//- La cantidad de productos de más de 16 pesos con código par.
+
+program pr12pu6;
+var
+i, cod, codmin1, codmin2: integer;
+precio, min1, min2: real;
+begin
+codmin1:= 0;
+codmin2:= 0;
+min1:= 9999;
+min2:= 9999;
+for i:= 1 to 5 do begin
+	write('Ingrese el codigo: ');
+	readln(cod);
+	write('Ingrese el precio: ');
+	readln(precio);
+	if (precio < min1) then begin
+		min2:= min1;
+		min1:= precio;
+		codmin2:= codmin1;
+		codmin1:= cod;
+	end
+	else if (precio < min2) then begin
+		min2:= precio;
+		codmin2:= cod;
+	end	
+end;
+writeln('El codigo del MENOR precio es: ', codmin1);
+writeln('El codigo del segundo MENOR precio es: ', codmin2);
+end.

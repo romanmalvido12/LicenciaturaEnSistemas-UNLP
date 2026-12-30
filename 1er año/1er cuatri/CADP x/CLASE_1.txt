@@ -1,0 +1,163 @@
+ PARTE CONCEPTUAL
+ 1) ¿Qué se define como memoria estática?
+ 2) ¿Qué se define como memoria dinámica?
+ 3) ¿Qué es una variable de tipo puntero?
+ 4) ¿Qué hace la operación  “NEW” aplicada en una  variable del tipo puntero?
+ 5) ¿Qué hace la operación “DISPOSE” aplicada en una variable del tipo puntero?
+
+
+ new(puntero);
+ dispose(puntero);
+
+
+  1) Indicar los valores que imprime el siguiente programa en Pascal. Justificar mediante prueba de
+ escritorio.
+
+ program punteros;
+ type
+ cadena = string[50];
+ puntero_cadena= ^cadena;
+
+ var
+ pc: puntero_cadena;
+
+ begin
+ writeln(sizeof(pc), ' bytes'); //VA A IMPRIMIR BASURA
+ new(pc); //CREA EL ESPACIO EN MEMORIA DINAMICA DEL PUNTERO PC
+ writeln(sizeof(pc), ' bytes'); //55 BYTES
+ pc^:= 'un nuevo nombre';
+ writeln(sizeof(pc), ' bytes'); //55 BYTES
+ writeln(sizeof(pc^), ' bytes'); //51 BYTES
+ pc^:= 'otro nuevo nombre distinto al anterior';
+ writeln(sizeof(pc^), ' bytes'); //51 BYTES
+ end.
+
+
+
+
+  2) Indicar los valores que imprime el siguiente programa en Pascal. Justificar mediante prueba de
+ escritorio.
+
+ program punteros;
+ type
+ cadena = string[9];
+
+ producto = record
+	 codigo: integer;
+	 descripcion: cadena;
+	 precio: real;
+ end;
+
+ puntero_producto = ^producto;
+
+ var
+ p: puntero_producto;
+ prod: producto;
+
+ begin
+ writeln(sizeof(p), ' bytes');
+ writeln(sizeof(prod), ' bytes');
+ new(p);
+ writeln(sizeof(p), ' bytes'); //20 BYTES (EL PUNTERO + EL REGISTRO PRODUCTO)
+ p^.codigo:= 1;
+ p^.descripcion := 'nuevo producto';
+ writeln(sizeof(p^), ' bytes'); // 16 BYTES (SOLO EL REGISTRO PRODUCTO)
+ p^.precio := 200;
+ writeln(sizeof(p^), ' bytes'); //16 BYTES
+ prod.codigo := 2;
+ prod.descripcion := 'otro nuevo producto';
+ writeln(sizeof(prod), ' bytes'); //16 BYTES
+ end.
+
+
+
+
+
+
+  3) Indicar los valores que imprime el siguiente programa en Pascal. Justificar mediante prueba de
+ escritorio.
+
+ program punteros;
+ type
+ numeros = array[1..10000] of integer;
+ puntero_numeros = ^numeros;
+
+ var
+ n: puntero_numeros;
+ num: numeros;
+ i:integer;
+
+ begin
+ writeln(sizeof(n), ' bytes');
+ writeln(sizeof(num), ' bytes');
+ new(n);
+ writeln(sizeof(n^), ' bytes'); //20000 BYTES
+ for i:= 1 to 5000 do
+ 	n^[i]:= i;
+ writeln(sizeof(n^), ' bytes'); //20000 BYTES.
+ end.
+
+
+ 4) Indicar los valores que imprimen los siguientes programas en Pascal. Justificar mediante prueba de
+ escritorio.
+ a) program punteros;
+  type
+ cadena = string[50];
+ puntero_cadena = ^cadena;
+ var
+ pc: puntero_cadena;
+ begin
+ pc^:= 'un nuevo texto';
+ new(pc);
+ writeln(pc^); //IMPRIMIR BASURA
+ end.
+
+
+b) program punteros;
+
+ type
+ cadena = string[50];
+ puntero_cadena = ^cadena;
+ var
+ pc: puntero_cadena;
+ begin
+ new(pc);
+ pc^:= 'un nuevo nombre';
+ writeln(sizeof(pc^), ' bytes');
+ writeln(pc^);
+ dispose(pc);
+ pc^:= 'otro nuevo nombre';
+ end.
+
+
+ 5) De acuerdo a los valores de la tabla que indica la cantidad de bytes que ocupa la representación
+ interna de cada tipo de dato en Pascal, calcular el tamaño de memoria en los puntos señalados a partir
+ de(I), suponiendo que las variables del programa ya están declaradas y se cuenta con 400.000 bytes
+ libres.  Justificar mediante prueba de escritorio.
+ Program Alocacion_Dinamica;
+ Type
+ TEmpleado = record
+	 sucursal: char;
+	 apellido: string[25];
+	 correoElectrónico: string[40];
+	 sueldo: real;
+
+ end;
+ Str50 = string[50];
+ Var
+
+ alguien: TEmpleado;
+ PtrEmpleado: ^TEmpleado;
+ Begin
+
+ {Suponer que en este punto se cuenta con 400.000 bytes de memoria disponible (I)}
+ Readln( alguien.apellido );
+ {Pensar si la lectura anterior ha hecho variar la cantidad de memoria}
+ New( PtrEmpleado ); //399.930
+ {¿Cuánta memoria disponible hay ahora?}
+ Readln( PtrEmpleado^.Sucursal, PtrEmpleado^.apellido );
+ Readln( PtrEmpleado^.correoElectrónico, PtrEmpleado^.sueldo );
+ {¿Cuánta memoria disponible hay ahora?}
+ Dispose( PtrEmpleado ); //400.000
+ {¿Cuánta memoria disponible hay ahora?}
+ end.

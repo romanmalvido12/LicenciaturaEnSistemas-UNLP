@@ -1,0 +1,33 @@
+program ejercicio5;
+
+function doble(numA:Integer; numB:Integer): Boolean;
+var
+	ok: Boolean;
+begin
+	ok:= false;   //arranca asumiendo que es falso
+
+	if (numB = numA * 2) then //if el numB es 2 * numA entonces el booleano pasa a ser verdad
+	begin
+		ok:=true;
+	end;
+
+	doble:= ok;
+end;
+var
+cont_p, cont_doble, numA, numB: integer;
+
+begin
+cont_p:= 0;
+cont_doble:=0;
+readln(numA);
+readln(numB);
+while (numA <> 0 or numB <> 0) do begin
+cont_p:= cont_p + 1;
+	if (doble(numA, numB) = true) then
+		cont_doble:= cont_doble + 1;
+readln(numA);
+readln(numB);
+end;
+writeln('La cantidad de numeros totales de pares leidos son: ', cant_p)	;
+writeln('La cantidad de pares en las que numB es el doble de numA es: ', cant_doble);
+end.

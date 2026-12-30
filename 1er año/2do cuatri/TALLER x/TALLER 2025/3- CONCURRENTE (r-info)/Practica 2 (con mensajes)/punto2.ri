@@ -1,0 +1,70 @@
+programa ejemplo
+procesos
+  proceso tomarFyP (ES f: numero; ES p: numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+      p:= p + 1
+  fin
+  proceso hacerEscalon (ES f: numero; ES p: numero)
+  variables
+    x: numero
+  comenzar
+    Random(x,1,5)
+    repetir (x)
+      tomarFyP(f,p)
+      mover
+    derecha
+    tomarFyP(f,p)
+    mover
+    repetir 3 
+      derecha
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    f,p,cant: numero
+  comenzar
+    cant:= 0
+    repetir 4
+      f:= 0
+      p:= 0
+      hacerEscalon(f,p)
+      si (f > p)
+        cant:= cant + 1
+    EnviarMensaje(cant,rJefe)
+  fin
+  robot robot2
+  variables
+    suma: numero
+    v1,v2,v3: numero
+  comenzar
+    suma:= 0
+    RecibirMensaje(v1,r1)
+    RecibirMensaje(v2,r2)
+    RecibirMensaje(v3,r3)
+    suma:= v1 + v2 + v3
+    Informar(suma)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  rJefe: robot2
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(rJefe, ciudad)
+  Iniciar(r1, 2,1)
+  Iniciar(r2, 7,1)
+  Iniciar(r3, 12,1)
+  Iniciar(rJefe, 1,1)
+fin
+
+{Realice un programa en el que 3 robots realizan una escalera de 4 escalones cada uno. Todos los escalones tienen un ancho fijo de 1, y un alto aleatorio entre 1 y 5. Al finalizar el recorrido, cada robot deberá enviar al robot jefe la cantidad de escalones que tenían más flores que papeles. Una vez que los tres robots finalizaron, el robot jefe deberá informar la suma de las cantidades enviadas por los 3 robots.}

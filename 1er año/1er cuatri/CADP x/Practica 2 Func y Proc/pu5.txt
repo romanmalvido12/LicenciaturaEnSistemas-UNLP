@@ -1,0 +1,13 @@
+program alcance4;
+function cuatrochi: integer;
+begin
+cuatrochi:= 4;
+end;
+var a: integer;
+begin
+cuatrochi;
+writeln(a);
+end.
+
+//error: 'a' esta declarada en las variables del P.P. pero no inicializada por lo que
+//daria error

@@ -1,0 +1,41 @@
+; CONTADOR DE PARES DEL VECTOR Q TIENE NROS DE 16 BITS (DW)
+; 
+;
+
+ORG 1000H
+VECTOR DW 50, 15, 25, 12, 3, 5, 4, 3, 1
+MSJ1 DB "GANAN LOS PARES"
+MSJ2 DB "GANAN LOS IMPARES"
+
+
+
+ORG 3000H
+ES_PAR: MOV AX, [BX]  ; SOLO toma el nro y verifica si es par, respta en DX 1=par  0=impar
+      AND AX, 00000001b ;fuerza a todos los bits pares a 0
+      JZ PAR     ; y deja pasar el unico impar por lo que si se prende
+      MOV DX, 0 ; JZ es par, y si da 1 es impar
+      JMP FIN
+   PAR: MOV DX, 1
+   FIN: RET
+
+   
+CONTAR_PARES: MOV BX, SP 
+              
+
+
+      RET
+
+
+      
+ORG 2000H
+MOV BX, OFFSET VECTOR  ; PASO LA DIRECC DEL NRO
+MOV CX, OFFSET MSJ1 - OFFSET VECTOR ; GUARDO EN CX LA LONGITUD DEL VECTOR
+PUSH BX   ; PASO PARAMETRO POR PILA
+PUSH CX    ; PORQUE LOS USARE EN LA SUBR
+CALL CONTAR_PARES ; RECIBE EL OFFSET DEL VECTOR Y LA LONGITUD
+
+
+
+
+INT 0 
+END

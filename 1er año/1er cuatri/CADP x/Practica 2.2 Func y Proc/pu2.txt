@@ -1,0 +1,33 @@
+//2. Responda la pregunta en relación al siguiente programa:
+
+Program ejercicio4;
+
+procedure digParesImpares(num : integer; var par, impar : integer); //num queda = / par e impar se modifican
+var
+dig: integer;
+begin                                                 //el modulo recibe un nro y envia al p.p. las cantidades de ellos
+while (num <> 0) do begin
+dig:= num mod 10;   // =0
+if((dig mod 2)= 0) then    // true                    // num par impar
+par := par + 1                                        // dato par impar
+else
+impar:= impar +1;
+num := num DIV 10;
+end;
+end;
+
+var             //programa principal
+dato, par, impar : integer;
+begin
+par := 0;
+impar := 0;
+repeat
+read(dato);
+digParesImpares(dato,par,impar);
+until (dato = 100);
+writeln('pares: ',par, 'impares: ', impar);
+end.
+
+//a. ¿Qué imprime si se lee la siguiente secuencia de valores? 250, 35, 100
+//rta: imprime 4 y 4 pero deberia imprimir 
+//pares 2 impares 1

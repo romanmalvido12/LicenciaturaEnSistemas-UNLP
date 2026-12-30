@@ -1,0 +1,85 @@
+programa punto3
+procesos
+  proceso enviarAlos2 (E ID: numero)
+  comenzar
+    si (ID = 1)
+      EnviarMensaje(V,r2)
+      EnviarMensaje(V,r3)
+    si (ID = 2)
+      EnviarMensaje(V,r1)  
+      EnviarMensaje(V,r3)  
+    si (ID = 3)
+      EnviarMensaje(V,r1) 
+      EnviarMensaje(V,r2)
+  fin
+  
+  proceso continuarSiTerminaron(E ID: numero)
+  variables
+    ok,ok2: boolean
+  comenzar
+    si (ID = 1)
+      RecibirMensaje(ok,r2)
+      RecibirMensaje(ok2,r3)
+    si (ID = 2)
+      RecibirMensaje(ok,r1)
+      RecibirMensaje(ok2,r3)
+    si (ID = 3)
+      RecibirMensaje(ok,r1)
+      RecibirMensaje(ok2,r2)
+  fin
+  
+  proceso agarrarPapeles
+  comenzar
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+  fin
+  
+  proceso recorrerAvenida(E ID: numero)
+  variables
+    etapa: numero
+  comenzar
+    etapa:= 0
+    repetir 99
+      agarrarPapeles
+      mover
+      etapa:= etapa + 1
+      si (PosCa = 100)
+        agarrarPapeles
+        etapa:= etapa + 1
+      si (etapa = 5)
+        etapa:= 0
+        enviarAlos2(ID)
+        continuarSiTerminaron(ID)
+    Informar(etapa)
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    ID: numero
+  comenzar
+    RecibirMensaje(ID,rJ)
+    recorrerAvenida(ID)
+  fin
+  robot robotJ
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(rJ, ciudad)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 2,1)
+  Iniciar(r3, 3,1)
+  Iniciar(rJ, 5,1)
+fin

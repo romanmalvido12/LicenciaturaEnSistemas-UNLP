@@ -1,0 +1,10 @@
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.class
+*.o
+*.exe
+target/
+bin/
+out/

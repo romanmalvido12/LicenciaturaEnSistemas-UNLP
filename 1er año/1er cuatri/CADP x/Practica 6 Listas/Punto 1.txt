@@ -1,0 +1,27 @@
+a. Indicar qué hace el programa.
+
+// El programa crea una lista de enteros hasta que se lea el numero 0
+
+b. Indicar cómo queda conformada la lista si se lee la siguiente secuencia de números: 10 21 13 48 0.
+
+// Queda al revés de como se ingreso, 48, 13, 21 y 10 (El 0 no se guarda) debido a que el modulo arma los nodos de la forma "Agregar Adelante"
+
+c. Implementar un módulo que imprima los números enteros guardados en la lista generada.
+
+//procedure imprimirLista (L : lista);                                          // No lleva ninguna variable local, solo recorre e informa
+	  begin
+		while (L <> NIL) do begin
+			writeln('Uno de los números ingresados es: ', L^.num);
+			L:= L^sig; 						// Paso a leer el siguiente nodo, obtengo la direccion en L^sig
+		end;
+	  end;
+	
+d. Implementar un módulo que reciba la lista y un valor, e incremente con ese valor cada dato de la lista.
+
+//procedure sumar (L : lista; v : integer);
+	begin
+		while (L <> NIL) do begin
+			L^.num:= L^.num + v;
+			L:= L^.sig;
+		end;
+	end;

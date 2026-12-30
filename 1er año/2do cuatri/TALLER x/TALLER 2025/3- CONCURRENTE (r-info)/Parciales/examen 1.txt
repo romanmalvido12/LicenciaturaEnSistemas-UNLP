@@ -1,0 +1,158 @@
+programa tema2del090625
+procesos
+
+  proceso enviarG (E ganador: numero)
+  comenzar
+    EnviarMensaje(ganador,r1)
+    EnviarMensaje(ganador,r2)
+    EnviarMensaje(ganador,r3)
+  fin
+
+  proceso calcularG (E f1: numero; E f2: numero; E f3: numero; ES ganador: numero)
+  comenzar
+    ganador:= 1
+    si (f2 > f1)
+      ganador:= 2
+    si (f3 > f2)
+      ganador:= 3
+  fin
+  proceso recibirF (ES f1: numero; ES f2: numero; ES f3: numero)
+  variables
+    idT: numero
+  comenzar
+    repetir 3
+      RecibirMensaje(idT,*)
+      si (idT = 1)
+        RecibirMensaje(f1,r1)
+      si (idT = 2)
+        RecibirMensaje(f2,r2)
+      si (idT = 3)
+        RecibirMensaje(f3,r3)
+  fin
+  
+  proceso termine (ES ID: numero)
+  comenzar
+    si (ID = 1)
+      EnviarMensaje(V,r2)
+      EnviarMensaje(V,r3)
+    si (ID = 2)
+      EnviarMensaje(V,r1)
+      EnviarMensaje(V,r3)
+    si (ID = 3)
+      EnviarMensaje(V,r1)
+      EnviarMensaje(V,r2)
+  fin
+  
+  proceso espero (ES ID: numero)
+  variables
+    ok: boolean
+  comenzar
+    si (ID = 1)
+      RecibirMensaje(ok,r2)
+      RecibirMensaje(ok,r3)
+    si (ID = 2)
+      RecibirMensaje(ok,r1)
+      RecibirMensaje(ok,r3)
+    si (ID = 3)
+      RecibirMensaje(ok,r1)
+      RecibirMensaje(ok,r2)
+  fin
+  
+  proceso dejarFlores
+  comenzar
+    mientras (HayFlorEnLaBolsa)
+      depositarFlor
+  fin
+  
+  proceso enviarLado
+  variables
+    lado: numero
+  comenzar
+    Random(lado,1,9)
+    EnviarMensaje(lado,r1)
+    Random(lado,1,9)
+    EnviarMensaje(lado,r2)
+    Random(lado,1,9)
+    EnviarMensaje(lado,r3)
+  fin
+  
+  proceso enviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+  fin
+  proceso juntarFlores (ES f: numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+  fin
+  proceso lados (E lado: numero; ES f: numero)
+  comenzar
+    repetir lado
+      juntarFlores(f)
+      mover
+    derecha
+  fin
+areas
+  a1: AreaP (1,1,10,10)
+  a2: AreaP (11,1,20,10)
+  a3: AreaP (21,1,30,10)
+  aJ: AreaP (31,1,31,1)
+  aC: AreaPC (31,2,31,2)
+  
+robots
+  robot robot1
+  variables
+    f,ID,lado,g,av,ca: numero
+  comenzar
+    f:= 0
+    RecibirMensaje(ID,rJ)
+    RecibirMensaje(lado,rJ)
+    repetir 4
+      lados(lado,f)
+      termine(ID)
+      espero(ID)
+    EnviarMensaje(ID,rJ)
+    EnviarMensaje(f,rJ)
+    RecibirMensaje(g,rJ)
+    av:= PosAv
+    ca:= PosCa
+    si (g <> ID)
+      BloquearEsquina(31,2)
+      Pos(31,2)
+      dejarFlores
+      Pos(av,ca)
+      LiberarEsquina(31,2)
+  fin
+  robot robotJ
+  variables
+    f1,f2,f3,ganador: numero
+  comenzar
+    enviarID
+    enviarLado
+    recibirF(f1,f2,f3)
+    calcularG(f1,f2,f3,ganador)
+    enviarG(ganador)
+    Informar(ganador)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, a1)
+  AsignarArea(r2, a2)
+  AsignarArea(r3, a3)
+  AsignarArea(r1, aC)
+  AsignarArea(r2, aC)
+  AsignarArea(r3, aC)
+  AsignarArea(rJ, aJ)
+  AsignarArea(rJ, aC)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 11,1)
+  Iniciar(r3, 21,1)
+  Iniciar(rJ, 31,1)
+fin

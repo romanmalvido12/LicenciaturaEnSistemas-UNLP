@@ -1,0 +1,84 @@
+{11. El colectivo de fotógrafos ArgenPics desea conocer los gustos de sus seguidores en las redes sociales. Para
+ello, para cada una de las 200 fotos (vector de tipo registro) publicadas en su página de Facebook, cuenta con la siguiente
+información: título de la foto, el autor de la foto, cantidad de Me gusta, cantidad de clics y cantidad de
+comentarios de usuarios. Realizar un programa que lea y almacene esta información. Una vez finalizada la
+lectura, el programa debe procesar los datos (recorrer vector) e informar:
+a) Título de la foto más vista (la que posee mayor cantidad de clics). //var de titulomax y clicsmax
+b) Cantidad total de Me gusta recibidas a las fotos cuyo autor es el fotógrafo “Art Vandelay”.
+c) Cantidad de comentarios recibidos para cada una de las fotos publicadas en esa página.}
+// C: aca en vez de declarar 200 variables que contengan la cant de coment de cada foto ya imprimo
+program ej11pr41;
+const
+DF = 2;
+type
+info = record
+	titulo: string;
+	autor: string;
+	mg: integer;
+	clics: integer;
+	cantcoment: integer;
+end;
+
+vector = array [1..DF] of info;
+
+procedure cargarVector (var v:vector); // (for) porque hay que cargar las 200 fotos
+var
+i, mgg, clicss, cantcomentt:integer;  //se declaran variables de cada campo donde se guarda lo leido
+{r:info;       //se declara el registro a leer aca}
+
+tituloo, autorr: string;
+begin
+mgg:=0;
+clicss:=0;
+cantcomentt:=0;
+tituloo:= '';
+autorr:= '';
+for i:= 1 to DF do begin
+writeln('ingrese titulo');
+readln(tituloo);
+v[i].titulo:= tituloo;  //en cada posicion y en cada campo se asigna el valor leido 
+writeln('ingrese autor');
+readln(autorr);
+v[i].autor:= autorr;
+writeln('ingrese cant de mg');
+readln(mgg);
+v[i].mg:= mgg;
+writeln('ingrese cant de clics');
+readln(clicss);
+v[i].clics:= clicss;
+writeln('ingrese cant de comentarios');
+readln(cantcomentt);
+v[i].cantcoment:= cantcomentt;
+end;
+end;
+
+
+
+procedure recorrer(v:vector);  //por valor porque solo lo leo
+var                            //procedure madre porque recorre solo una vez todo el vector y contiene el A, B y C
+clicsmax, i, totalmg: integer;
+titulomax: string;
+begin
+clicsmax:=-1;
+totalmg:= 0;
+for i:= 1 to DF do begin    //recorre 200 veces el vector y va preguntando
+	if(v[i].clics>clicsmax) then begin  // A.
+		clicsmax:= v[i].clics;
+		titulomax:= v[i].titulo;
+		end;
+	if (v[i].autor = 'Art Vandelay') then begin
+	totalmg:= totalmg + v[i].mg;
+	end;
+	writeln('la cant de comentarios de la foto ', i, 'es', v[i].cantcoment);
+	
+end;
+write('El titulo de la foto mas vista es: ',titulomax, 'MG total de art: ', totalmg);
+end;
+// PP
+
+var
+v:vector;
+begin
+cargarvector(v);
+recorrer(v);
+end.

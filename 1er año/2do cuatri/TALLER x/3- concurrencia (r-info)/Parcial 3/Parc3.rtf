@@ -1,0 +1,171 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 programa parc3\
+procesos \
+\
+  proceso esperomensajes (ES p: numero)\
+  variables\
+    min,mt,x: numero\
+  comenzar\
+    min:= 999\
+    repetir 3\
+      RecibirMensaje(x,*)\
+      si (x = 1)\
+        RecibirMensaje(mt,r1)\
+        si (mt < min)\
+          min:= mt\
+          p:= 1\
+      sino\
+        si (x = 2)\
+          RecibirMensaje(mt,r2)\
+          si (mt < min)\
+            min:= mt\
+            p:= 2\
+        sino\
+          RecibirMensaje(mt,r3)\
+          si (mt < min)\
+            min:= mt\
+            p:= 3\
+  fin\
+\
+  proceso depositoP\
+  variables\
+    a,c: numero\
+  comenzar\
+    a:= PosAv\
+    c:= PosCa\
+    BloquearEsquina(3,20)\
+    Pos(3,20)\
+    depositarPapel\
+    Pos(a,c)\
+    LiberarEsquina(3,20)\
+  fin\
+\
+  proceso juntarpap (ES cont: numero) \
+  comenzar \
+    mientras (HayPapelEnLaEsquina) \
+      tomarPapel \
+      cont:= cont + 1 \
+    mover \
+  fin\
+ \
+  proceso envioID \
+  comenzar\
+    EnviarMensaje(1,r1) \
+    EnviarMensaje(2,r2) \
+    EnviarMensaje(3,r3) \
+  fin\
+\
+  proceso recorrerAvenida(E numAv: numero) \
+  comenzar\
+    Pos(numAv, 1) \
+    repetir 99 \
+      mover \
+  fin\
+\
+areas\
+  ciudad: AreaC (1,1,100,100) \
+robots\
+\
+  robot robot1 \
+  variables\
+    id,cont,a,c: numero \
+    b: boolean \
+  comenzar  \
+    a:= PosAv\
+    c:= PosCa\
+    RecibirMensaje(id,rJ) \
+    cont:= 0 \
+    derecha \
+    si (id = 1) \
+      repetir 19 \
+        juntarpap(cont)\
+      mientras (HayPapelEnLaEsquina)\
+        tomarPapel\
+        cont:= cont + 1\
+      repetir cont\
+        depositoP\
+      Pos(a,c)\
+      EnviarMensaje(V,r2)\
+      EnviarMensaje(id,rJ)\
+      EnviarMensaje(cont,rJ)\
+      RecibirMensaje(b,rJ)\
+    sino \
+      si (id = 2)  \
+        RecibirMensaje(b,r1) \
+        repetir 20  \
+          juntarpap(cont)\
+        mientras (HayPapelEnLaEsquina)\
+          tomarPapel\
+          cont:= cont + 1\
+        repetir cont\
+          depositoP\
+        Pos(a,c)\
+        EnviarMensaje(V,r3)\
+        EnviarMensaje(id,rJ)\
+        EnviarMensaje(cont,rJ)\
+        RecibirMensaje(b,rJ) \
+      sino \
+        RecibirMensaje(b,r2) \
+        repetir 21 \
+          juntarpap(cont)\
+        mientras (HayPapelEnLaEsquina)\
+          tomarPapel\
+          cont:= cont + 1\
+        repetir cont\
+          depositoP\
+        Pos(a,c)\
+        EnviarMensaje(id,rJ)\
+        EnviarMensaje(cont,rJ)\
+        RecibirMensaje(b,rJ)\
+    si (b)\
+      BloquearEsquina(3,20)\
+      Pos(3,20)\
+      mientras (HayPapelEnLaEsquina)\
+        tomarPapel\
+      Pos(1,1) \
+      LiberarEsquina(3,20)\
+  fin\
+  \
+  robot robotJ\
+  variables\
+    p: numero\
+  comenzar \
+    envioID\
+    p:= -1\
+    esperomensajes(p)\
+    si (p = 1)\
+      EnviarMensaje(V,r1)\
+      EnviarMensaje(F,r2)\
+      EnviarMensaje(F,r3)\
+    si (p = 2)\
+      EnviarMensaje(F,r1)\
+      EnviarMensaje(V,r2)\
+      EnviarMensaje(F,r3)\
+    si (p = 3)\
+      EnviarMensaje(F,r1)\
+      EnviarMensaje(F,r2)\
+      EnviarMensaje(V,r3)\
+    Informar("el_perdedor_es",p)\
+  fin\
+  \
+variables \
+  r1: robot1 \
+  r2: robot1 \
+  r3: robot1   \
+  rJ: robotJ \
+comenzar\
+  AsignarArea(r1, ciudad) \
+  AsignarArea(r2, ciudad) \
+  AsignarArea(r3, ciudad) \
+  AsignarArea(rJ, ciudad) \
+  Iniciar(r1, 1,2) \
+  Iniciar(r2, 21,2) \
+  Iniciar(r3, 42,2) \
+  Iniciar(rJ, 2,1) \
+fin}

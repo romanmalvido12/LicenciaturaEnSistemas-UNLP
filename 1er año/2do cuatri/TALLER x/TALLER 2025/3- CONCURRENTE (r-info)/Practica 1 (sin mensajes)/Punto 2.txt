@@ -1,0 +1,80 @@
+{Realice un programa en el que 4 robots limpien de papeles el perímetro de un cuadrado de lado
+{20 en sentido horario, como se muestra en la figura
+{El vértice inferior izquierdo del cuadrado se ubica en la esquina (10,10).
+{Al finalizar, cada robot debe informar la cantidad de papeles juntados en su lado.}
+
+
+{Respuesta a-- Se declara una única área compartida AreaC(10, 10, 30, 30) que es asignada a los cuatro robots.
+{b-- Sí, existe un riesgo potencial de colisión dado que todos comparten la misma AreaC
+{Sin embargo, este programa evita la colisión gracias a su lógica (mover 19), ya que cada robot tiene asignado un lado {distinto del perímetro y sus recorridos nunca se cruzan.}
+
+
+programa ejemplo
+areas
+  ciudad AreaC (10,10,30,30)
+  
+robots
+  robot robot1
+  variables
+    papel numero
+  comenzar
+    repetir 19
+      mientras (HayPapelEnLaEsquina)
+        tomarPapel 
+        papel= papel + 1
+      mover
+    Informar(papel)
+  fin
+  robot robot2
+  variables
+    papel numero
+  comenzar
+    derecha
+    repetir 19
+      mientras (HayPapelEnLaEsquina)
+        tomarPapel
+        papel= papel + 1
+      mover
+    Informar (papel)
+  fin
+  robot robot3
+  variables
+    papel numero
+  comenzar
+    repetir 2
+      derecha
+    repetir 19
+      mientras (HayPapelEnLaEsquina)
+        tomarPapel
+        papel= papel + 1
+      mover
+    Informar (papel)
+  fin
+  robot robot4
+  variables
+    papel numero
+  comenzar
+    repetir 3
+      derecha
+    repetir 19
+      mientras (HayPapelEnLaEsquina)
+        tomarPapel
+        papel= papel + 1
+      mover
+    Informar (papel)
+  fin
+variables
+  r1 robot1
+  r2 robot2
+  r3 robot3
+  r4 robot4
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(r4, ciudad) 
+  Iniciar(r1, 10,10)
+  Iniciar(r2, 10,30)
+  Iniciar(r3, 30,30)
+  Iniciar(r4, 30,10)
+fin

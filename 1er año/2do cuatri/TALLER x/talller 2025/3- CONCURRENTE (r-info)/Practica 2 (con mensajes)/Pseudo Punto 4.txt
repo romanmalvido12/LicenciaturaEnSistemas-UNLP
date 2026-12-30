@@ -1,0 +1,40 @@
+programa ejemplo
+procesos
+  proceso (ES : numero)
+  comenzar
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  comenzar
+    RecibirMensaje(quiensoy,rJefe)
+    RecibirMensaje(ok,rJefe)
+    mientras (ok)
+      random y junto
+      Pos (esquina original)
+      EnviarMensaje(recoleccion)
+      RecibirMensaje(ok,rJefe) {para salir de aca envio falso
+    RecibirMensaje(id del ganador, rJefe)
+    si quien soy = ganador
+      Pos(50,50)
+  fin
+  robot rJefe
+  variables
+    
+  comenzar
+    enviar id x4
+    repetir 10
+      random id entre 1 y 4 (modularizar verificoID si es 1 envia ok a r1)
+      RecibirMensajeMod x4(cantF,)si recibo de 1 cuento en 1 las fyp
+    calculaMax de los 4
+    Destraba los 4 robots enviando falso
+    Envia Id ganador a todos
+      
+  fin
+variables
+  r1: robot1
+comenzar
+  AsignarArea(R_info, ciudad)
+  Iniciar(R_info, 1,1)
+fin

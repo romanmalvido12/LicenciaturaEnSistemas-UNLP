@@ -1,0 +1,130 @@
+programa parcial3
+procesos
+  proceso enviarP (E perdedor: numero)
+  comenzar
+    EnviarMensaje(perdedor,r1)
+    EnviarMensaje(perdedor,r2)
+    EnviarMensaje(perdedor,r3)
+  fin
+  
+  proceso calcMin (ES p1: numero; ES p2: numero; ES p3: numero; ES perdedor: numero)
+  variables
+    min: numero
+  comenzar
+    min:= p1
+    perdedor:= 1
+    si (p2 < min)
+      perdedor:= 2
+      min:= p2
+    si (p3 < min)
+      perdedor:= 3
+      min:= p3
+  fin
+  
+  proceso recibirP (ES p1: numero; ES p2: numero; ES p3: numero)
+  comenzar
+    RecibirMensaje(p1,r1)
+    RecibirMensaje(p2,r2)
+    RecibirMensaje(p3,r3)
+  fin
+  
+  proceso depositarEn320 (E av: numero; E ca: numero)
+  comenzar
+    mientras (HayPapelEnLaBolsa)
+      BloquearEsquina(3,20)
+      Pos(3,20)
+      depositarPapel
+      Pos(av,ca)
+      LiberarEsquina(3,20)
+  fin
+  
+  proceso juntarP (ES p: numero)
+  comenzar
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+      p:= p + 1
+  fin
+  
+  proceso mov (E ID: numero; ES x: numero)
+  comenzar
+    x:= 19
+    si (ID = 2)
+      x:= 20
+    si (ID = 3)
+      x:= 21
+  fin
+  
+  proceso enviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+  fin
+areas
+  a1: AreaP (1,2,20,2)
+  a2: AreaP (21,2,41,2)
+  a3: AreaP (42,2,63,2)
+  aJ: AreaP (2,1,2,1)
+  dep: AreaPC (3,20,3,20)
+robots
+  robot robot1
+  variables
+    ID,x,av,ca,p,perdedor: numero
+    termine: boolean
+  comenzar
+    p:= 0
+    RecibirMensaje(ID,rJ)
+    derecha
+    si (ID = 2)
+      RecibirMensaje(termine,r1)
+    si (ID = 3)
+      RecibirMensaje(termine,r2) 
+    mov(ID,x)
+    repetir x
+      juntarP(p)
+      mover
+    juntarP(p)
+    si (ID = 1)
+      EnviarMensaje(V,r2)
+    si (ID = 2)
+      EnviarMensaje(V,r3)
+    av:= PosAv
+    ca:= PosCa
+    depositarEn320(av,ca)
+    EnviarMensaje(ID,rJ)
+    EnviarMensaje(p,rJ)
+    RecibirMensaje(perdedor,rJ)
+    si (perdedor = ID)
+      Pos(3,20)
+      mientras (HayPapelEnLaEsquina)
+        tomarPapel
+  fin
+  
+  robot robotJ
+  variables
+    p1,p2,p3,perdedor: numero
+    termine: boolean
+  comenzar
+    enviarID
+    recibirP(p1,p2,p3)
+    calcMin(p1,p2,p3,perdedor)
+    enviarP(perdedor)
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, a1)
+  AsignarArea(r2, a2)
+  AsignarArea(r3, a3)
+  AsignarArea(rJ, aJ)
+  AsignarArea(r1, dep)
+  AsignarArea(r2, dep)
+  AsignarArea(r3, dep)
+  Iniciar(r1, 1,2)
+  Iniciar(r2, 21,2)
+  Iniciar(r3, 42,2)
+  Iniciar(rJ, 2,1)
+fin

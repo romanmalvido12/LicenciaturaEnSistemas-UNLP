@@ -1,0 +1,40 @@
+{ (1) Realice un programa para que un robot junte todas las flores de la avenida 1 y las deposite al final
+de dicha avenida. Al finalizar, debe informar la cantidad de flores depositadas y la cantidad de
+esquinas sin flores que encontró durante el recorrido.}
+
+programa punto1
+
+procesos
+  proceso recorrerAvenida(E numAv: numero)
+  variables
+    cont: numero
+    f: numero
+  comenzar
+    repetir 98
+      si (~HayFlorEnLaEsquina)
+        cont:= cont + 1
+      sino 
+        mientras (HayFlorEnLaEsquina)
+          tomarFlor
+          f:= f + 1
+      mover
+    mientras (HayFlorEnLaBolsa)
+      depositarFlor
+    Informar (cont) 
+    Informar (f)
+  fin
+  
+  
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  comenzar
+    recorrerAvenida(1)
+  fin
+variables
+  R_info: robot1
+comenzar
+  AsignarArea(R_info, ciudad)
+  Iniciar(R_info, 1,1)
+fin

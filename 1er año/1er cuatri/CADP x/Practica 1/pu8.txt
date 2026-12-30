@@ -1,0 +1,28 @@
+//8. Realizar un programa que lea tres caracteres, e informe si los tres eran letras vocales o si al menos
+//uno de ellos no lo era. Por ejemplo, si se leen los caracteres “a e o” deberá informar “Los tres son
+//vocales”, y si se leen los caracteres “z a g” deberá informar “al menos un carácter no era vocal”.
+
+program pr1pu8;
+var
+voc, voca, vocal: char;
+begin
+	writeln('Ingrese el primer char');
+	readln(voc);
+	writeln('Ingrese el segundo char');
+	readln(voca);
+	writeln('Ingrese el tercer char');
+	readln(vocal);
+		if ((voc = 'a') or (voc = 'e') or (voc = 'i') or (voc = 'o') or (voc = 'u')) and 
+		((voca = 'a') or (voca = 'e') or (voca = 'i') or (voca = 'o') or (voca = 'u')) and
+		((vocal = 'a') or (vocal = 'e') or (vocal = 'i') or (vocal = 'o') or (vocal = 'u')) then
+begin
+	writeln('Las tres letras son vocales')
+	end
+else
+		if ((voc = 'a') or (voc = 'e') or (voc = 'i') or (voc = 'o') or (voc = 'u'))
+			or ((voca = 'a') or (voca = 'e') or (voca = 'i') or (voca = 'o') or (voca = 'u'))
+			or((vocal = 'a') or (vocal = 'e') or (vocal = 'i') or (vocal = 'o') or (vocal = 'u')) then
+			begin
+				writeln('al menos hay una vocal en los caracteres ingresados');
+			end;
+end.

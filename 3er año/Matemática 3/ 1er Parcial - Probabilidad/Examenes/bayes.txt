@@ -1,0 +1,19 @@
+TEOREMA DE BAYES:
+
+1) ¿Como identificarlo? Por su forma de arbol y porque, la zona izquierda (zona principal) completara el 100% de algo 
+
+---Ejemplo del examen: Suponga que los cuatro inspectores de una fábrica de cierto producto, colocan la fecha de caducidad en cada paquete al final de la línea 
+de montaje. El inspector 1, quien coloca la fecha de caducidad en 20% de los paquetes, no la pone una vez en cada 200 paquetes; el inspector 2, quien la
+coloco en 60% de los paquetes, no la coloca una vez cada 100 paquetes; el inspector 3, quien la coloca en 15% de los paquetes, no lo hace una vez cada 90 
+paquetes, y el inspector 4, que fecha 5% de los paquetes, falla una vez cada 200 paquetes.
+
+DATO muy importante: EN LA PREGUNTA ESTARÁ LA DEFINICION DE LOS EVENTOS
+
+"Si un consumidor se queja de que su paquete no muestra la fecha de caducidad, ¿cuál es la probabi-lidad de que haya sido inspeccionado por el inspector 1?."
+Ai: "el producto fue inspeccionado por el inspector i"
+B: "el producto NO tiene fecha"
+
+Aqui vemos que nos da el 100% (1= 20%  2= 60%  3= 15%  4= 5%) y ademas nos dice por SI o por NO una condicion de cada inspector (con su respectiva proba)
+
+---Ejemplo de Alex: Una fabrica tiene 2 maquinas, una produce el 40% de y la otra el 60% de la produccion. La primera tiene 2% de balones defectuosos
+y la segunda 

@@ -1,0 +1,56 @@
+//7. Realizar un programa que lea desde teclado información de autos de carrera. Para cada uno de los
+//autos se lee el nombre del piloto y el tiempo total que le tomó finalizar la carrera. En la carrera
+//participaron 100 autos. Informar en pantalla:
+//- Los nombres de los dos pilotos que finalizaron en los dos primeros puestos.
+//- Los nombres de los dos pilotos que finalizaron en los dos últimos puestos.
+
+program pr12pu7;
+var
+nombre1ro, nombre2do, nombreult, nombreault: string;
+t1ro, t2do, tult, tault: real;
+
+name: string;
+time: real;
+i: integer;
+begin
+t1ro:= 9999;
+t2do:= 9999;
+tult:= 0;
+tault:= 0;
+
+nombre1ro:= '';
+nombre2do:= '';
+nombreult:= '';
+nombreault:= '';
+
+for i:= 1 to 100 do begin
+write('Ingrese el nombre del piloto: ');
+readln(name);
+write('Ingrese el tiempo: ');
+readln(time);
+//primeros
+if (time < t1ro) then begin
+	t2do:= t1ro;
+	t1ro:= time;
+	nombre2do:= nombre1ro;
+	nombre1ro:= name;
+	end
+else if (time < t2do) then begin
+	t2do:= time;
+	nombre2do:= name;
+end;
+//ultimos
+if (time > tult) then begin
+	tault:= tult;
+	tult:= time;
+	nombreault:= nombreult;
+	nombreult:= name;
+	end
+else if (time > tault) then begin
+	tault:= time;
+	nombreault:= name;
+	end;
+writeln('Los nombres de los pilotos que terminaron en primer lugar son: ', nombre1ro, ' y ', nombre2do);
+writeln('Los nombres de los pilotos en terminar ultimos la carrera son: ', nombreault,' y ', nombreult);
+end;
+end.

@@ -1,0 +1,81 @@
+programa punto2
+procesos
+  proceso dejarPapeles
+  comenzar
+    mientras (HayPapelEnLaBolsa)
+      depositarPapel
+  fin
+  proceso recorrerAvenida(ES p: numero)
+  comenzar
+    repetir 99
+      juntarPapeles(p)
+      mover
+  fin
+  proceso juntarPapeles (ES p: numero)
+  variables
+    av,ca: numero
+  comenzar
+    av:= PosAv
+    ca:= PosCa
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+      p:= p + 1
+      si (p = 5)
+        p:= 0
+        BloquearEsquina(50,50)
+        Pos(50,50)
+        repetir 5
+          depositarPapel
+        Pos(av,ca)
+        LiberarEsquina(50,50)
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    p: numero
+  comenzar
+    recorrerAvenida(p)
+  fin
+  robot robot2
+  variables
+    x,juntado,av,ca,noFinalizado: numero
+  comenzar
+    av:= PosAv
+    ca:= PosCa
+    noFinalizado:= 0
+    mientras (noFinalizado < 8)
+      Random(x,2,5)
+      juntado:= 0
+      BloquearEsquina(50,50)
+      Pos(50,50)
+      repetir x
+        si (HayPapelEnLaEsquina)
+          tomarPapel
+          juntado:= juntado + 1
+      si (juntado < x)
+        dejarPapeles
+        noFinalizado:= noFinalizado + 1
+      sino
+        noFinalizado := 0
+      Pos(av,ca)
+      LiberarEsquina(50,50)
+      si (juntado = x)
+        dejarPapeles
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot2
+  r4: robot2
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(r4, ciudad)
+  Iniciar(r1, 5,1)
+  Iniciar(r2, 10,1)
+  Iniciar(r3, 11,1)
+  Iniciar(r4, 12,1)
+fin

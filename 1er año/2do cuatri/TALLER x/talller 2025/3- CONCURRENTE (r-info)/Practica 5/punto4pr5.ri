@@ -1,0 +1,98 @@
+programa punto4pr5
+procesos
+  proceso enviarF
+  comenzar
+    EnviarMensaje(F,r1)
+    EnviarMensaje(F,r2)
+    EnviarMensaje(F,r3)
+  fin
+  
+  proceso depositarF (E avO: numero; E caO: numero)
+  comenzar
+    BloquearEsquina(10,10)
+    Pos(10,10)
+    mientras (HayFlorEnLaBolsa)
+      depositarFlor
+    Pos(avO,caO)
+    LiberarEsquina(10,10)
+  fin
+  proceso enviardatos (E r: numero; E av: numero; E ca: numero)
+  comenzar
+    si (r = 1)
+      EnviarMensaje(V,r1)
+      EnviarMensaje(av,r1)
+      EnviarMensaje(ca,r1)
+    si (r = 2)
+      EnviarMensaje(V,r2)
+      EnviarMensaje(av,r2)
+      EnviarMensaje(ca,r2)
+    si (r = 3)
+      EnviarMensaje(V,r3)
+      EnviarMensaje(av,r3)
+      EnviarMensaje(ca,r3)
+  fin
+  
+  proceso enviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+  fin
+  
+  proceso juntarF
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+  fin
+areas
+  ciudad: AreaC (1,1,100,100)
+robots
+  robot robot1
+  variables
+    ID,av,ca,avO,caO: numero
+    ok: boolean
+  comenzar
+    avO:= PosAv
+    caO:= PosCa
+    RecibirMensaje(ID,rJ)
+    ok:= V
+    RecibirMensaje(ok,rJ)
+    mientras (ok)
+      RecibirMensaje(av,rJ)
+      RecibirMensaje(ca,rJ)
+      BloquearEsquina(av,ca)
+      Pos(av,ca)
+      juntarF
+      Pos(avO,caO)
+      LiberarEsquina(av,ca)
+      RecibirMensaje(ok,rJ)
+    depositarF(avO,caO)
+  fin
+  
+  robot robotJ
+  variables
+    r,av,ca: numero
+  comenzar
+    enviarID
+    repetir 8
+      Random(r,1,3)
+      Random(av,40,60)
+      Random(ca,40,60)
+      enviardatos(r,av,ca)
+    enviarF
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  r3: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(r3, ciudad)
+  AsignarArea(rJ, ciudad)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 2,1)
+  Iniciar(r3, 3,1)
+  Iniciar(rJ, 4,1)
+fin

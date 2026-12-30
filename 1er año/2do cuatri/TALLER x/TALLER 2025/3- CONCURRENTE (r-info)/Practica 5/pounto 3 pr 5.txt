@@ -1,0 +1,104 @@
+programa pu3pr5
+procesos
+  proceso EnviarID
+  comenzar
+    EnviarMensaje(1,r1)
+    EnviarMensaje(1,r2)
+  fin
+  
+  proceso vaciarBolsa
+  comenzar
+    mientras (HayFlorEnLaBolsa)
+      depositarFlor  
+  fin
+  
+  proceso juntarFlores(ES f: numero)
+  variables
+    av,ca: numero
+  comenzar
+    si (HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+      si (f = 10)
+        av:= PosAv
+        ca:= PosCa
+        BloquearEsquina(10,10)
+        Pos(10,10)
+        vaciarBolsa
+        Pos(av,ca)
+        LiberarEsquina(10,10)
+        f:= 0
+        EnviarMensaje(V,rJ)
+  fin
+   
+areas
+  ciudad: AreaC (1,1,100,100)
+  {r1: AreaP (1,3,100,3)}
+  {r2: AreaP (1,4,100,4)}
+  {a10: AreaPC (10,10,10,10)}
+robots
+  robot robot1
+  variables
+    esquinas,f,ID,av,ca: numero
+  comenzar
+    RecibirMensaje(ID,rJ)
+    derecha
+    f:= 0
+    esquinas:= 0
+    mientras (PosAv < 100)
+      juntarFlores(f)
+      mover
+      esquinas:= esquinas + 1
+      si (esquinas = 15)
+        av:= PosAv
+        ca:= PosCa
+        BloquearEsquina(10,10)
+        Pos(10,10)
+        vaciarBolsa
+        Pos(av,ca)
+        LiberarEsquina(10,10)
+        esquinas:= 0
+        EnviarMensaje(V,rJ)
+    EnviarMensaje(F,rJ)
+  fin
+  
+  robot robotJ
+  variables
+    ok,ok1,ok2: boolean
+    f,av,ca: numero
+  comenzar
+    av:= PosAv
+    ca:= PosCa
+    f:= 0
+    EnviarID
+    ok:= V
+    ok1:= V
+    ok2:= V
+    mientras ((ok1) | (ok2))
+      RecibirMensaje(ok,*)
+      si (ok)  
+        BloquearEsquina(10,10)
+        Pos(10,10)
+        mientras (HayFlorEnLaEsquina)
+          tomarFlor
+          f:= f + 1
+        Pos(av,ca)
+        LiberarEsquina(10,10)
+      sino
+        si (ok1)
+          ok1:= F
+        sino
+          ok2:= F
+  fin
+variables
+  r1: robot1
+  r2: robot1
+  rJ: robotJ
+comenzar
+  AsignarArea(r1, ciudad)
+  AsignarArea(r2, ciudad)
+  AsignarArea(rJ, ciudad)
+  Iniciar(r1, 1,3)
+  Iniciar(r2, 1,4)
+  Iniciar(rJ, 1,5)
+fin

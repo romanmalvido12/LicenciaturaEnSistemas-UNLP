@@ -1,0 +1,104 @@
+{4. Se dispone de un vector con 100 números enteros. Implementar los siguientes módulos:
+a) Encontrar posicion: dado un número X y el vector de números, retorna la posición del número X en dicho vector,
+o el valor -1 en caso de no encontrarse.  
+// A: // Busca en que posicion esta un numero. Si no dice ordenado, esta desordenado. Funcion
+b) intercambio: recibe dos valores, x e y (entre 1 y 100) y el vector de números, y retorna el mismo vector
+donde se intercambiaron los valores de las posiciones x e y.
+// B: // Recibe un x e y, intercambia su posicion, donde estaba x pasa y, (y donde estaba y pasa a valer x) //sin hacer el B
+c) sumaVector: retorna la suma de todos los elementos del vector.
+d) promedio: devuelve el valor promedio de los elementos del vector.
+e) elementoMaximo: retorna la posición del mayor elemento del vector
+f) elementoMinimo: retorna la posicion del menor elemento del vector}
+
+program ej4pr4-1;
+const
+DF = 100;
+type  //type
+vector = array [1..cien] of integer;
+procedure cargar (var v : vector); // procedure cargar
+var
+i: integer;
+begin
+for i:= 1 to cien do begin
+read(v[i]);
+end;
+// A: buscar nro y devolver posicion
+procedure posicion (v : vector; x : integer ; var retorno11 : integer); 
+var
+p, valor : integer;
+cumple: boolean;
+begin
+p:=1; //indice del vector
+cumple:= false; //inicializo el boolean
+while (p =< DF and cumple = false) do begin //mientras el indice sea menor al final del vector y cumple = false
+	valor:= v[p];
+	if (valor = x) then
+	cumple:= true;
+	else
+	p:= p + 1;
+end;
+//sale del while cuando recorrio todo el vector (informa -1) o se encuentra el nro e informa posicion
+if (cumple = true)then ;
+retorno11:= p;
+else
+retorno11:= -1;
+end;
+
+// B: 
+
+// C: 
+procedure sumaVector(v:vector; var sumar:integer); //recibe el vector, suma y devuelve la suma y nada mas
+var
+i:integer;
+begin
+    for i:= 1 to df do
+    begin
+      sumar:= sumar + v[i];
+    end;
+end;
+// D:
+function calculapromedio(total:integer):Real;
+begin
+    calculapromedio:= total/df:2:2;
+end;
+// E: 
+procedure emaximo (v:vector; var retornamax: integer);
+var
+i, max:= integer;
+begin
+max:= -999;
+for i:= 1 to df do begin
+if (v[i] > max) then
+max:= v[i];
+retornamax:= i;
+end;
+// F:
+procedure eminimo (v:vector; var retornamin: integer);
+var
+i, min:= integer;
+begin
+min:= 999;
+for i:= 1 to df do begin
+if (v[i] < min) then
+min:= v[i];
+retornamin:= i;
+end;
+// PP //
+var
+v : vector;
+nro, retorno1, sumar, retornamax, retornamin: integer;
+begin
+retorno1:= 0;    //inicializo lo que retorna el A (posicion de x o -1)
+sumar:= 0;    //inicializo la variable que va a sumar todas las posiciones en 0
+sumaVector(v,sumar);  //llamo al procedure y le paso el vector con la variable donde va a devolver toda la suma
+retornamin:= 0;  //inicializo el min
+retornamax:= 0;    //inicializo el max
+cargar(v);    //cargo el vector
+write('Ingrese el nro que desee saber la posicion');
+read(nro);  //cargo el nro del cual necesito la posicion
+posicion(v,nro,posnro);      //llamo al procedure que busca la posicion
+sumaVector(v, sumar);
+calculapromedio(sumar);    //llamo a la funcion que calcula promedios
+emaximo(v,retornamax);    //llamo el procedure que me devuelve el max valor del vector
+eminimo(v,retornamin);    //llamo el procedure que me devuelve el min valor del 
+end.
